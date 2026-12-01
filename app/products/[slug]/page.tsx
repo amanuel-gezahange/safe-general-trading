@@ -1,20 +1,21 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import type { Metadata } from "next";
-import { pageMetadata, productJsonLd } from "@/lib/seo";
+import { clip, pageMetadata, productJsonLd } from "@/lib/seo";
 import JsonLd from "@/components/JsonLd";
-import { ArrowUpRight, CheckCircle2, Info, MessageCircle, Package } from "lucide-react";
+import {
+  ArrowUpRight,
+  CheckCircle2,
+  ChevronRight,
+  Info,
+  MessageCircle,
+  Package,
+} from "lucide-react";
 
 import PageHero, { Breadcrumb } from "@/components/PageHero";
 import Expandable, { ExpandableList } from "@/components/Expandable";
-import { products, whatsappLink } from "@/lib/data";
+import { businessFields, company, products, whatsappLink } from "@/lib/data";
 import "./product-detail.css";
-
-/** Keep meta descriptions within the ~160 characters search engines display. */
-const clip = (text: string, max = 160) =>
-  text.length <= max
-    ? text
-    : `${text.slice(0, max - 1).replace(/\s+\S*$/, "").replace(/[\s.,;:–-]+$/, "")}…`;
 
 type Props = {
   params: Promise<{ slug: string }>;
@@ -50,6 +51,15 @@ export default async function ProductPage({ params }: Props) {
 
   const quoteHref = `/quote?product=${encodeURIComponent(product.name)}`;
   const optionCount = product.packaging.length;
+
+  // Sectors that use this product, and the other products those sectors buy.
+  const fields = businessFields.filter((field) =>
+    (field.products as readonly string[]).includes(product.slug)
+  );
+  const relatedSlugs = new Set<string>(fields.flatMap((field) => field.products));
+  const related = products.filter(
+    (p) => p.slug !== product.slug && relatedSlugs.has(p.slug)
+  );
 
   return (
     <main>
@@ -174,6 +184,57 @@ export default async function ProductPage({ params }: Props) {
               ordering for your formulation.
             </p>
           </div>
+        </div>
+      </section>
+
+      <section className="sgt-section sgt-section--tight" aria-labelledby="supply-title">
+        <div className="sgt-wrap sgt-background" data-reveal>
+          <span className="sgt-eyebrow">Supply in Ethiopia</span>
+          <h2 id="supply-title" className="sgt-section-title">
+            {product.shortName} supplier in Ethiopia
+          </h2>
+
+          <div className="sgt-copy">
+            <p>
+              {company.name} imports {product.name} ({product.chemicalName})
+              directly from verified international manufacturers and supplies
+              it to manufacturers across {company.address.country} from{" "}
+              {company.address.city}. Every batch is delivered with a
+              Certificate of Analysis.
+            </p>
+          </div>
+
+          {fields.length > 0 && (
+            <>
+              <p className="sgt-fields-related-label">Industries we supply</p>
+              <ul className="sgt-fields-related">
+                {fields.map((field) => (
+                  <li key={field.slug}>
+                    <Link href={`/business-fields/${field.slug}`}>
+                      {field.title}
+                      <ChevronRight size={14} aria-hidden="true" />
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </>
+          )}
+
+          {related.length > 0 && (
+            <>
+              <p className="sgt-fields-related-label">Related products</p>
+              <ul className="sgt-fields-related">
+                {related.map((p) => (
+                  <li key={p.slug}>
+                    <Link href={`/products/${p.slug}`}>
+                      {p.name}
+                      <ChevronRight size={14} aria-hidden="true" />
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </>
+          )}
         </div>
       </section>
     </main>

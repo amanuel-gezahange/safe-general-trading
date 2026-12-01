@@ -45,6 +45,12 @@ export function pageMetadata({
   };
 }
 
+/** Keep meta descriptions within the ~160 characters search engines display. */
+export const clip = (text: string, max = 160) =>
+  text.length <= max
+    ? text
+    : `${text.slice(0, max - 1).replace(/\s+\S*$/, "").replace(/[\s.,;:–-]+$/, "")}…`;
+
 const absolute = (path: string) => new URL(path, company.domain).toString();
 
 /** schema.org Organization + WebSite, rendered once in the root layout. */

@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { company, products } from "@/lib/data";
+import { businessFields, company, products } from "@/lib/data";
 
 /** Date the site content last changed — update when content is edited. */
 const CONTENT_UPDATED = new Date("2026-11-30");
@@ -18,6 +18,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...products.map((product) => page(`/products/${product.slug}`, 0.9)),
     page("/our-business", 0.7),
     page("/business-fields", 0.7),
+    ...businessFields.map((field) => page(`/business-fields/${field.slug}`, 0.8)),
     page("/product-search", 0.6),
     page("/quote", 0.6),
   ];

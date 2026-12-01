@@ -90,6 +90,10 @@ export default function BusinessFieldsPage() {
                       </li>
                     ))}
                   </ul>
+
+                  <Link href={`/business-fields/${field.slug}`} className="sgt-fields-more">
+                    {field.keyword} in Ethiopia
+                  </Link>
                 </div>
               </details>
             ))}

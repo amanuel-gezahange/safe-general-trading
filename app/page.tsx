@@ -33,7 +33,7 @@ const overview: OverviewCard[] = [
     lead: "Our core chemical inputs serve key manufacturing sectors:",
     links: businessFields.map((field) => ({
       label: field.title,
-      href: `/business-fields#${field.slug}`,
+      href: `/business-fields/${field.slug}`,
     })),
     href: "/business-fields",
     image: "/industries/Cosmetics.jpg",
@@ -135,6 +135,48 @@ export default function Home() {
               </div>
             </article>
           ))}
+        </div>
+      </section>
+
+      {/* WHAT WE SUPPLY */}
+      <section className="sgt-section sgt-section--grey" aria-labelledby="home-supply-title">
+        <div className="sgt-wrap sgt-background" data-reveal>
+          <span className="sgt-eyebrow">Chemical Importer in Ethiopia</span>
+          <h2 id="home-supply-title" className="sgt-section-title">
+            Industrial chemical supplier for Ethiopian manufacturers
+          </h2>
+
+          <div className="sgt-copy">
+            <p>
+              {company.name} is a chemical importer and distributor based in{" "}
+              {company.address.city}. We import surfactants, industrial
+              alkalis, refined glycerin and liquid paraffin directly from
+              verified international manufacturers and supply them to
+              detergent, soap, cosmetic and pharmaceutical producers across{" "}
+              {company.address.country}, with a Certificate of Analysis for
+              every batch.
+            </p>
+          </div>
+
+          <p className="sgt-fields-related-label">Chemicals we supply</p>
+          <ul className="sgt-fields-related">
+            {products.map((product) => (
+              <li key={product.slug}>
+                <Link href={`/products/${product.slug}`}>
+                  {product.shortName} supplier in Ethiopia
+                </Link>
+              </li>
+            ))}
+          </ul>
+
+          <p className="sgt-fields-related-label">Raw materials by industry</p>
+          <ul className="sgt-fields-related">
+            {businessFields.map((field) => (
+              <li key={field.slug}>
+                <Link href={`/business-fields/${field.slug}`}>{field.keyword}</Link>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 

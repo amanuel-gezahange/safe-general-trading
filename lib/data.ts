@@ -287,6 +287,8 @@ export const products = [
 export const businessFields = [
   {
     slug: "detergents",
+    /** What buyers in this sector search for; used in titles and headings. */
+    keyword: "Detergent Raw Materials",
     shortTitle: "Detergents",
     image: "/industries/detergent.jpg",
     title: "Detergents & Household Cleaners",
@@ -296,6 +298,7 @@ export const businessFields = [
   },
   {
     slug: "personal-care",
+    keyword: "Cosmetic Raw Materials",
     shortTitle: "Personal Care",
     image: "/industries/Cosmetics.jpg",
     title: "Personal Care & Cosmetics",
@@ -305,6 +308,7 @@ export const businessFields = [
   },
   {
     slug: "pharmaceuticals",
+    keyword: "Pharmaceutical Glycerin & Paraffin",
     shortTitle: "Pharma",
     image: "/products/glycerin.jpg",
     title: "Pharmaceuticals & Healthcare",
@@ -314,6 +318,7 @@ export const businessFields = [
   },
   {
     slug: "soaps",
+    keyword: "Soap Making Chemicals",
     shortTitle: "Soaps",
     image: "/products/caustic.jpg",
     title: "Soaps & Saponification",
@@ -323,6 +328,7 @@ export const businessFields = [
   },
   {
     slug: "industrial",
+    keyword: "Industrial Chemicals & Mineral Oils",
     shortTitle: "Industrial",
     image: "/products/heavy.jpg",
     title: "Industrial & Lubricant Processing",
