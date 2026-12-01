@@ -53,5 +53,5 @@ export async function sendInquiryEmail({ subject, fields, replyTo }: Inquiry) {
         html,
     });
 
-    if (error) throw new Error("Email provider failed");
+    if (error) throw new Error(`Email provider failed: ${error.name}: ${error.message}`);
 }
