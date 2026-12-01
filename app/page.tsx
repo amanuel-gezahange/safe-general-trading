@@ -148,13 +148,14 @@ export default function Home() {
 
           <div className="sgt-copy">
             <p>
-              {company.name} is a chemical importer and distributor based in{" "}
-              {company.address.city}. We import surfactants, industrial
-              alkalis, refined glycerin and liquid paraffin directly from
-              verified international manufacturers and supply them to
-              detergent, soap, cosmetic and pharmaceutical producers across{" "}
-              {company.address.country}, with a Certificate of Analysis for
-              every batch.
+              {company.name} is a chemical importer, supplier and distributor
+              based in {company.address.city}. We import industrial chemicals
+              and raw materials (surfactants, alkalis, refined glycerin and
+              liquid paraffin) directly from verified international
+              manufacturers and supply them in bulk and wholesale quantities
+              to detergent, soap, cosmetic and pharmaceutical producers
+              across {company.address.country}, with a Certificate of
+              Analysis for every batch.
             </p>
           </div>
 

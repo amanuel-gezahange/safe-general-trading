@@ -55,7 +55,10 @@ export default function ProductSearch({
 
       const searchableText = [
         product.name,
+        product.shortName,
+        product.chemicalName,
         product.fullName,
+        ...product.aliases,
         product.category,
         product.group,
         product.short,

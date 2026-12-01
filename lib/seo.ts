@@ -8,6 +8,8 @@ type PageMetaInput = {
   path: string;
   /** Share image path; defaults to the site-wide image. */
   image?: string;
+  /** Search phrases for the keywords tag (ignored by Google, read by some engines). */
+  keywords?: string[];
 };
 
 /**
@@ -20,12 +22,14 @@ export function pageMetadata({
   description,
   path,
   image = "/opengraph-image",
+  keywords,
 }: PageMetaInput): Metadata {
   const shareTitle = `${title} | ${company.name}`;
 
   return {
     title,
     description,
+    ...(keywords?.length ? { keywords } : {}),
     alternates: { canonical: path },
     openGraph: {
       title: shareTitle,
@@ -122,7 +126,12 @@ export function productJsonLd(product: (typeof products)[number]) {
     "@type": "Product",
     "@id": absolute(`/products/${product.slug}#product`),
     name: product.name,
-    alternateName: product.chemicalName,
+    alternateName: [
+      product.chemicalName,
+      ...product.aliases.filter(
+        (alias) => alias.toLowerCase() !== product.chemicalName.toLowerCase()
+      ),
+    ],
     description: product.description,
     category: product.category,
     image: absolute(product.image),

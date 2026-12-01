@@ -41,11 +41,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return pageMetadata({
     title: `${field.keyword} Supplier in Ethiopia`,
     description: clip(
-      `${field.keyword} for manufacturers in Ethiopia: ${field.related
+      `${field.keyword} and ${field.altKeyword} for manufacturers in Ethiopia: ${field.related
         .map((product) => product.name)
         .join(", ")}. Imported by ${company.name}, ${company.address.city}.`
     ),
     path: `/business-fields/${field.slug}`,
+    keywords: [field.keyword, field.altKeyword].flatMap((term) => [
+      `${term} in Ethiopia`,
+      `${term} supplier in ${company.address.city}`,
+    ]),
   });
 }
 
@@ -92,7 +96,7 @@ export default async function BusinessFieldPage({ params }: Props) {
           <div className="sgt-section-head" data-reveal>
             <span className="sgt-eyebrow">Products for this sector</span>
             <h2 id="field-products-title" className="sgt-section-title">
-              {field.keyword} we supply
+              {field.keyword} and {field.altKeyword} we supply
             </h2>
           </div>
 

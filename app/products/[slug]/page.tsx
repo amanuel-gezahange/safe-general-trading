@@ -36,7 +36,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return pageMetadata({
     title: `${product.name} Supplier in Ethiopia`,
     description: clip(
-      `${product.name} (${product.chemicalName}) supplier in Ethiopia. ${product.function} COA with every batch.`
+      `${product.name} (${product.aliases[0]}) supplier and importer in ${company.address.city}, Ethiopia. ${product.function} COA with every batch.`
+    ),
+    keywords: [product.name, product.chemicalName, ...product.aliases].flatMap(
+      (term) => [`${term} supplier in Ethiopia`, `${term} price in Ethiopia`]
     ),
     path: `/products/${product.slug}`,
     image: `/products/${product.slug}/opengraph-image`,
@@ -196,11 +199,18 @@ export default async function ProductPage({ params }: Props) {
 
           <div className="sgt-copy">
             <p>
-              {company.name} imports {product.name} ({product.chemicalName})
-              directly from verified international manufacturers and supplies
-              it to manufacturers across {company.address.country} from{" "}
-              {company.address.city}. Every batch is delivered with a
+              {company.name} is an importer and distributor of {product.name}{" "}
+              ({product.chemicalName}) in {company.address.city}. We source it
+              directly from verified international manufacturers and supply
+              it in bulk and wholesale quantities to manufacturers across{" "}
+              {company.address.country}. Every batch is delivered with a
               Certificate of Analysis.
+            </p>
+            <p>
+              {product.shortName} is also known as {product.aliases.join(", ")}.
+              For the current {product.shortName} price in{" "}
+              {company.address.country},{" "}
+              <Link href={quoteHref}>request a quotation</Link>.
             </p>
           </div>
 

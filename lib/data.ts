@@ -63,6 +63,8 @@ export const products = [
       "250 kg plastic drums",
       "ISO tank containers",
     ],
+    /** Other names buyers search for; shown on the page and matched by site search. */
+    aliases: ["sulphonic acid", "sulfonic acid", "linear alkylbenzene sulfonic acid", "LAS acid"],
     image: "/products/labsa.jpg",
     tone: "amber",
   },
@@ -100,6 +102,7 @@ export const products = [
       "170 kg plastic drums",
       "220 kg wide-mouth plastic drums",
     ],
+    aliases: ["sodium laureth sulfate", "sodium lauryl ether sulphate"],
     image: "/products/sles.jpg",
     tone: "aqua",
   },
@@ -135,6 +138,7 @@ export const products = [
     packaging: [
       "25 kg PP/PE woven bags with double inner polyethylene liner",
     ],
+    aliases: ["sodium hydroxide", "NaOH", "lye"],
     image: "/products/caustic.jpg",
     tone: "ice",
   },
@@ -168,6 +172,7 @@ export const products = [
       "Textile processing",
     ],
     packaging: ["25 kg or 50 kg moisture-proof PP/PE woven bags"],
+    aliases: ["sodium carbonate", "washing soda"],
     image: "/products/soda.jpg",
     tone: "chalk",
   },
@@ -202,6 +207,7 @@ export const products = [
       "Specialty chemical synthesis",
     ],
     packaging: ["250 kg HDPE drums", "1100 kg IBC totes", "Steel drums"],
+    aliases: ["glycerine", "glycerol"],
     image: "/products/glycerin.jpg",
     tone: "mint",
   },
@@ -241,6 +247,7 @@ export const products = [
       "Light industrial machinery lubrication",
     ],
     packaging: ["175 kg or 200 kg steel/HDPE drums", "Bulk flexitanks"],
+    aliases: ["paraffin oil", "white mineral oil", "white oil"],
     image: "/products/light.jpg",
     tone: "gold",
   },
@@ -279,6 +286,7 @@ export const products = [
       "Plasticizers",
     ],
     packaging: ["180 kg or 200 kg steel/HDPE drums", "ISO tank containers"],
+    aliases: ["paraffin oil", "white mineral oil", "white oil"],
     image: "/products/heavy.jpg",
     tone: "honey",
   },
@@ -289,6 +297,8 @@ export const businessFields = [
     slug: "detergents",
     /** What buyers in this sector search for; used in titles and headings. */
     keyword: "Detergent Raw Materials",
+    /** A second phrase for the same thing, used in descriptions and headings. */
+    altKeyword: "detergent chemicals",
     shortTitle: "Detergents",
     image: "/industries/detergent.jpg",
     title: "Detergents & Household Cleaners",
@@ -299,6 +309,7 @@ export const businessFields = [
   {
     slug: "personal-care",
     keyword: "Cosmetic Raw Materials",
+    altKeyword: "personal care ingredients",
     shortTitle: "Personal Care",
     image: "/industries/Cosmetics.jpg",
     title: "Personal Care & Cosmetics",
@@ -309,6 +320,7 @@ export const businessFields = [
   {
     slug: "pharmaceuticals",
     keyword: "Pharmaceutical Glycerin & Paraffin",
+    altKeyword: "pharmaceutical raw materials",
     shortTitle: "Pharma",
     image: "/products/glycerin.jpg",
     title: "Pharmaceuticals & Healthcare",
@@ -319,6 +331,7 @@ export const businessFields = [
   {
     slug: "soaps",
     keyword: "Soap Making Chemicals",
+    altKeyword: "soap raw materials",
     shortTitle: "Soaps",
     image: "/products/caustic.jpg",
     title: "Soaps & Saponification",
@@ -329,6 +342,7 @@ export const businessFields = [
   {
     slug: "industrial",
     keyword: "Industrial Chemicals & Mineral Oils",
+    altKeyword: "industrial raw materials",
     shortTitle: "Industrial",
     image: "/products/heavy.jpg",
     title: "Industrial & Lubricant Processing",
