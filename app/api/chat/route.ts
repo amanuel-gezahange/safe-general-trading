@@ -3,6 +3,7 @@ import OpenAI from "openai";
 import { z } from "zod";
 import { company, products, industries } from "@/lib/data";
 import { limitRequest } from "@/lib/rate";
+import { mailConfigured, sendInquiryEmail } from "@/lib/mail";
 
 export const runtime = "nodejs";
 
@@ -32,6 +33,104 @@ const productCatalog = products.map((product) => ({
     applications: product.uses,
     packaging: product.packaging,
 }));
+
+const inquirySchema = z.object({
+    name: z.string().trim().min(2).max(120),
+    contact: z.string().trim().min(5).max(200),
+    product: z.string().trim().min(2).max(160),
+    quantity: z.string().trim().max(120).optional(),
+    details: z.string().trim().max(1500).optional(),
+});
+
+const inquiryTool = {
+    type: "function" as const,
+    function: {
+        name: "send_inquiry",
+        description:
+            "Email the customer's order or quotation request to the SGT PLC sales team. Call only after the customer has given their name, a contact (email address or phone number) and the product they want.",
+        parameters: {
+            type: "object",
+            properties: {
+                name: { type: "string", description: "Customer's name" },
+                contact: {
+                    type: "string",
+                    description:
+                        "Customer's email address or phone number, exactly as they typed it",
+                },
+                product: {
+                    type: "string",
+                    description: "Product(s) requested, using catalog names",
+                },
+                quantity: {
+                    type: "string",
+                    description: "Quantity requested, e.g. '2 tons'",
+                },
+                details: {
+                    type: "string",
+                    description:
+                        "Anything else the customer said that sales should know (company, delivery location, intended use, questions)",
+                },
+            },
+            required: ["name", "contact", "product"],
+        },
+    },
+};
+
+const INQUIRY_FAILED =
+    "I couldn't send your request just now. Please use the contact form at /quote and our sales team will get back to you.";
+
+/** Sends the collected request to sales and returns the reply shown in chat. */
+async function handleInquiry(
+    rawArguments: string,
+    ip: string,
+    transcript: string,
+): Promise<string> {
+    let args: unknown;
+
+    try {
+        args = JSON.parse(rawArguments);
+    } catch {
+        return "I still need a few details before I can send your request: your name, an email address or phone number, and the product you need.";
+    }
+
+    const parsed = inquirySchema.safeParse(args);
+
+    if (!parsed.success) {
+        return "I still need a few details before I can send your request: your name, an email address or phone number, and the product you need.";
+    }
+
+    if (!mailConfigured()) return INQUIRY_FAILED;
+
+    if (!(await limitRequest(`chat-inquiry:${ip}`, 3, 3600))) {
+        return "You've already sent several requests in the last hour. Our sales team will be in touch about those; for anything more, please use the contact form at /quote.";
+    }
+
+    const d = parsed.data;
+    const email = z.string().email().safeParse(d.contact);
+
+    try {
+        await sendInquiryEmail({
+            subject: "SGT PLC chat inquiry: " + d.product,
+            fields: {
+                Source: "Website chat assistant",
+                Name: d.name,
+                Contact: d.contact,
+                Product: d.product,
+                Quantity: d.quantity,
+                Details: d.details,
+                "Customer messages": transcript,
+            },
+            replyTo: email.success ? email.data : undefined,
+        });
+    } catch (error) {
+        console.error("SGT CHAT INQUIRY ERROR:", error);
+        return INQUIRY_FAILED;
+    }
+
+    const quantity = d.quantity ? `${d.quantity} of ` : "";
+
+    return `Thanks, ${d.name}. I've sent your request for ${quantity}${d.product} to our sales team. They will contact you at ${d.contact} to confirm price and availability.`;
+}
 
 const systemPrompt = `
 You are the official AI customer-support assistant for
@@ -253,8 +352,9 @@ Customer:
 
 Assistant:
 "For 2 tons of LABSA 96%, our sales team
-can confirm the current price. You can
-request a quote through our website or WhatsApp."
+confirms the current price. I can send them
+your request now. May I have your name and
+an email address or phone number?"
 
 Never ask for information the customer
 has already clearly provided unless
@@ -278,33 +378,60 @@ When customers ask about prices:
 1. Identify the product from the conversation.
 2. Acknowledge the quantity if provided.
 3. Explain that sales confirms current pricing.
-4. Suggest the quotation page or WhatsApp.
+4. Offer to send their request to the sales team.
 
-Quotation page:
-/quote
+ORDERS AND QUOTATION REQUESTS:
 
-WhatsApp:
-+251913033179
+When a customer wants to order, buy, get a price,
+get a quotation, or be contacted by sales, you take
+the request yourself and send it to the sales team
+with the send_inquiry tool. Sales then replies to
+the customer directly.
+
+Before calling send_inquiry you need:
+- The product (from the catalog)
+- The quantity (ask once; if the customer does
+  not know yet, send without it)
+- The customer's name
+- An email address or phone number to reach them
+
+Ask only for what is still missing, in one short
+message. Never ask again for something the
+customer already gave.
+
+As soon as you have the product, name and contact,
+call send_inquiry. Do not ask for confirmation first
+and do not write a reply yourself in that turn; the
+system shows the customer the confirmation.
+
+Call send_inquiry once per request. Do not send the
+same request again unless the customer asks for
+something new or corrects a detail.
+
+Never say a request was sent, submitted or passed
+to sales unless you called send_inquiry in that turn.
+
+For orders, prices and quotation requests, do not
+send the customer to WhatsApp, a phone number or
+the quotation page. Take the request and send it
+yourself. Only if a customer refuses to share their
+details in chat, mention the form at /quote.
 
 Example:
 
 Customer:
-"How much for 2 tons?"
+"I want to order 2 tons of LABSA"
 
 Assistant:
-"For 2 tons of LABSA 96%, our sales team
-can confirm the current price and availability.
-You can request a quote at /quote or
-contact us on WhatsApp at +251913033179."
+"Happy to arrange that. May I have your name and
+an email address or phone number so our sales team
+can confirm price and availability?"
 
-Do not repeatedly mention WhatsApp
-when the customer is simply exploring products.
+Customer:
+"Abebe, abebe@example.com"
 
-If the customer wants a quotation and
-has not specified a quantity, ask for it.
-
-Do not claim that a quotation has been
-submitted or that sales has been notified.
+Assistant:
+(calls send_inquiry)
 
 ==================================================
 7. INDUSTRIES AND APPLICATIONS
@@ -346,8 +473,6 @@ Never pretend to:
 - Check live stock
 - Access customer accounts
 - Verify payments
-- Submit quotations
-- Contact employees
 - Confirm deliveries
 - Reserve products
 
@@ -468,6 +593,7 @@ export async function POST(req: NextRequest) {
                 ...messages,
             ],
 
+            tools: [inquiryTool],
             temperature: 0.35,
             max_completion_tokens: 500,
             stream: true,
@@ -475,18 +601,49 @@ export async function POST(req: NextRequest) {
 
         const encoder = new TextEncoder();
 
+        // What the customer wrote, for the sales email.
+        const transcript = messages
+            .filter((message) => message.role === "user")
+            .map((message) => message.content)
+            .join("\n")
+            .slice(-3000);
+
         const stream = new ReadableStream<Uint8Array>({
             async start(controller) {
                 let sent = false;
+                let inquiryArguments = "";
+                let inquiryRequested = false;
 
                 try {
                     for await (const chunk of completion) {
-                        const text = chunk.choices[0]?.delta?.content;
+                        const delta = chunk.choices[0]?.delta;
+                        const text = delta?.content;
+
+                        // Tool-call arguments arrive in pieces; collect them.
+                        for (const call of delta?.tool_calls ?? []) {
+                            if (call.index !== 0) continue;
+                            if (call.function?.name === "send_inquiry") {
+                                inquiryRequested = true;
+                            }
+                            inquiryArguments += call.function?.arguments ?? "";
+                        }
 
                         if (text) {
                             sent = true;
                             controller.enqueue(encoder.encode(text));
                         }
+                    }
+
+                    if (inquiryRequested) {
+                        const reply = await handleInquiry(
+                            inquiryArguments,
+                            ip,
+                            transcript,
+                        );
+                        controller.enqueue(
+                            encoder.encode((sent ? "\n\n" : "") + reply),
+                        );
+                        sent = true;
                     }
 
                     if (!sent) {
