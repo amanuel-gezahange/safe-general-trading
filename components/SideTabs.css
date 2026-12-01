@@ -20,13 +20,13 @@
   align-items: center;
   min-height: 52px;
   padding: 14px 16px;
-  background: var(--sgt-green, #00806d);
+  background: var(--sgt-brand, #202d60);
   color: #ffffff;
   font-size: 15px;
   letter-spacing: 0.08em;
   text-decoration: none;
   white-space: nowrap;
-  box-shadow: 0 6px 18px rgba(0, 60, 50, 0.18);
+  box-shadow: 0 6px 18px rgba(3, 4, 9, 0.18);
   transition: background 0.2s ease;
 }
 
@@ -43,7 +43,7 @@
 
 .sgt-sidetabs a:hover,
 .sgt-sidetabs a:focus-visible {
-  background: var(--sgt-green-dark, #006657);
+  background: var(--sgt-brand-dark, #121936);
 }
 
 .sgt-sidetabs a:hover .sgt-sidetabs-label,

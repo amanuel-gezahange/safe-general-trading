@@ -51,8 +51,8 @@
 .sgt-quote .quoteform input:focus,
 .sgt-quote .quoteform select:focus,
 .sgt-quote .quoteform textarea:focus {
-  border-color: var(--sgt-green);
-  outline: 2px solid var(--sgt-green);
+  border-color: var(--sgt-brand);
+  outline: 2px solid var(--sgt-brand);
   outline-offset: 0;
 }
 
@@ -73,7 +73,7 @@
   align-items: flex-start;
   gap: 6px;
   padding: 32px;
-  border-top: 3px solid var(--sgt-green);
+  border-top: 3px solid var(--sgt-brand);
   background: #ffffff;
   box-shadow: 0 0 0 1px var(--sgt-line) inset;
 }
@@ -87,7 +87,7 @@
 
 .sgt-quote-aside h3 {
   margin: 18px 0 4px;
-  color: var(--sgt-green);
+  color: var(--sgt-brand);
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.14em;
@@ -110,12 +110,12 @@
 }
 
 .sgt-quote-aside a:hover {
-  color: var(--sgt-green);
+  color: var(--sgt-brand);
   text-decoration: underline;
 }
 
 .sgt-quote-aside a:focus-visible {
-  outline: 2px solid var(--sgt-green);
+  outline: 2px solid var(--sgt-brand);
   outline-offset: 2px;
 }
 

@@ -52,7 +52,7 @@
 
 .sgt-home-cardbar h2 {
   margin: 0 0 8px;
-  color: var(--sgt-green);
+  color: var(--sgt-brand);
   font-size: 22px;
   font-weight: 700;
   letter-spacing: 0.1em;
@@ -68,14 +68,14 @@
 }
 
 
-/* Direct inquiry band: image with green wash and curved right edge */
+/* Direct inquiry band: image with brand-colour wash and curved right edge */
 
 .sgt-home-band {
   position: relative;
   overflow: hidden;
   margin-right: 0;
   border-top-right-radius: 26% 100%;
-  background: #4f6b52;
+  background: #21232d;
   color: #ffffff;
 }
 
@@ -89,7 +89,7 @@
   position: absolute;
   inset: 0;
   z-index: 1;
-  background: linear-gradient(90deg, rgba(42, 70, 46, 0.85) 0%, rgba(42, 70, 46, 0.45) 70%, rgba(42, 70, 46, 0.1) 100%);
+  background: linear-gradient(90deg, rgba(8, 9, 13, 0.85) 0%, rgba(8, 9, 13, 0.45) 70%, rgba(8, 9, 13, 0.1) 100%);
 }
 
 .sgt-home-bandcontent {
@@ -101,7 +101,7 @@
 }
 
 .sgt-home-band .sgt-eyebrow {
-  color: #d9ecd2;
+  color: #e3e6f3;
 }
 
 .sgt-home-band h2 {
@@ -230,7 +230,7 @@
   gap: 2px 10px;
   padding: 7px 0;
   border-bottom: 1px solid var(--sgt-line);
-  color: var(--sgt-green);
+  color: var(--sgt-brand);
   font-size: 14px;
   font-weight: 600;
   letter-spacing: 0.02em;
@@ -248,6 +248,6 @@
 }
 
 .sgt-home-cardlinks a:focus-visible {
-  outline: 2px solid var(--sgt-green);
+  outline: 2px solid var(--sgt-brand);
   outline-offset: 2px;
 }

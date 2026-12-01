@@ -27,7 +27,7 @@
 }
 
 .sgt-spec-table thead th {
-  background: var(--sgt-green);
+  background: var(--sgt-brand);
   color: #ffffff;
   font-size: 12px;
   font-weight: 700;
@@ -65,7 +65,7 @@
 .sgt-detail-list svg {
   flex-shrink: 0;
   margin-top: 5px;
-  color: var(--sgt-green);
+  color: var(--sgt-brand);
 }
 
 .sgt-detail-note {
@@ -88,7 +88,7 @@
 
 .sgt-detail-notice svg {
   flex-shrink: 0;
-  color: var(--sgt-green);
+  color: var(--sgt-brand);
 }
 
 .sgt-detail-notice p {
@@ -116,12 +116,12 @@
 .sgt-detail-function {
   margin: 0;
   padding: 16px 20px;
-  border-left: 3px solid var(--sgt-green);
+  border-left: 3px solid var(--sgt-brand);
   background: var(--sgt-grey);
 }
 
 .sgt-detail-function dt {
-  color: var(--sgt-green);
+  color: var(--sgt-brand);
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.14em;

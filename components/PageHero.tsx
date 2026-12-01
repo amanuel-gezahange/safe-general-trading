@@ -46,7 +46,7 @@ type PageHeroProps = {
   children?: ReactNode;
 };
 
-/** Page heading: large green title and copy on the left, curved image on the right. */
+/** Page heading: large brand-colour title and copy on the left, curved image on the right. */
 export default function PageHero({
   title,
   subtitle,

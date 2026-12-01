@@ -36,12 +36,12 @@
 }
 
 .sgt-results-clear:hover {
-  border-color: var(--sgt-green);
-  color: var(--sgt-green);
+  border-color: var(--sgt-brand);
+  color: var(--sgt-brand);
 }
 
 .sgt-results-clear:focus-visible {
-  outline: 2px solid var(--sgt-green);
+  outline: 2px solid var(--sgt-brand);
   outline-offset: 2px;
 }
 
@@ -57,7 +57,7 @@
 }
 
 .sgt-results-empty svg {
-  color: var(--sgt-green);
+  color: var(--sgt-brand);
 }
 
 .sgt-results-empty h3 {

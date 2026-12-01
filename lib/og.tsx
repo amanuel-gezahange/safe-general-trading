@@ -10,13 +10,13 @@ type OgOptions = {
   eyebrow: string;
   title: string;
   subtitle: string;
-  /** Labels shown as tiles in the green panel. */
+  /** Labels shown as tiles in the brand-colour panel. */
   tiles?: string[];
 };
 
-const GREEN = "#00806d";
+const GREEN = "#202d60";
 
-/** Renders a branded share image: text on the left, curved green panel on the right. */
+/** Renders a branded share image: text on the left, curved brand-colour panel on the right. */
 export function renderOgImage({
   eyebrow,
   title,
@@ -71,7 +71,7 @@ export function renderOgImage({
             display: "flex",
             alignItems: "center",
             padding: "0 40px 0 170px",
-            background: `linear-gradient(135deg, #0a8f79 0%, ${GREEN} 45%, #005f51 100%)`,
+            background: `linear-gradient(135deg, #2b3d82 0%, ${GREEN} 45%, #0f152d 100%)`,
             borderTopLeftRadius: "70% 100%",
           }}
         >

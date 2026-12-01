@@ -65,8 +65,8 @@
 
 .sgt-searchform input:focus,
 .sgt-searchform select:focus {
-  border-color: var(--sgt-green, #00806d);
-  outline: 2px solid var(--sgt-green, #00806d);
+  border-color: var(--sgt-brand, #202d60);
+  outline: 2px solid var(--sgt-brand, #202d60);
   outline-offset: 0;
 }
 

@@ -67,7 +67,7 @@
   align-items: center;
   gap: 16px;
   margin-top: 4px;
-  color: var(--sgt-green, #00806d);
+  color: var(--sgt-brand, #202d60);
   text-decoration: none;
 }
 
@@ -134,7 +134,7 @@
 }
 
 .sgt-header-utility a:hover {
-  color: var(--sgt-green, #00806d);
+  color: var(--sgt-brand, #202d60);
 }
 
 /* Navigation row */
@@ -163,7 +163,7 @@
 
 .sgt-header-navlink:hover,
 .sgt-header-navlink.is-active {
-  color: var(--sgt-green, #00806d);
+  color: var(--sgt-brand, #202d60);
 }
 
 .sgt-header-navlink.is-active::after {
@@ -173,7 +173,7 @@
   right: 0;
   bottom: -1px;
   height: 2px;
-  background: var(--sgt-green, #00806d);
+  background: var(--sgt-brand, #202d60);
 }
 
 .sgt-header-mobileutility,
@@ -185,7 +185,7 @@
 .sgt-header-utility a:focus-visible,
 .sgt-header-navlink:focus-visible,
 .sgt-header-toggle:focus-visible {
-  outline: 2px solid var(--sgt-green, #00806d);
+  outline: 2px solid var(--sgt-brand, #202d60);
   outline-offset: 3px;
 }
 

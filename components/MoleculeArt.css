@@ -1,7 +1,7 @@
 /* =========================================
    SGT PLC — MOLECULE HERO GRAPHIC (homepage)
    Light panel, teal line art — deliberately different
-   from the solid green panels on inner pages.
+   from the solid brand-colour panels on inner pages.
    ========================================= */
 
 .sgt-molecule {
@@ -11,7 +11,7 @@
   overflow: hidden;
   background:
     radial-gradient(circle at 70% 40%, #ffffff 0%, rgba(255, 255, 255, 0) 55%),
-    linear-gradient(160deg, #eef6f2 0%, #e2f0ea 60%, #d5e9e1 100%);
+    linear-gradient(160deg, #f3f4f9 0%, #ebedf4 60%, #e1e4ef 100%);
 }
 
 /* faint dot texture */
@@ -19,7 +19,7 @@
   content: "";
   position: absolute;
   inset: 0;
-  background-image: radial-gradient(rgba(0, 128, 109, 0.14) 1px, transparent 1.4px);
+  background-image: radial-gradient(rgba(32, 45, 96, 0.14) 1px, transparent 1.4px);
   background-size: 22px 22px;
   pointer-events: none;
 }
@@ -32,8 +32,8 @@
 }
 
 .sgt-molecule-halo {
-  fill: rgba(0, 128, 109, 0.05);
-  stroke: rgba(0, 128, 109, 0.12);
+  fill: rgba(32, 45, 96, 0.05);
+  stroke: rgba(32, 45, 96, 0.12);
   stroke-width: 1;
   stroke-dasharray: 4 8;
 }
@@ -44,7 +44,7 @@
 
 .sgt-molecule-bond {
   fill: none;
-  stroke: #00806d;
+  stroke: #202d60;
   stroke-width: 3;
   stroke-linecap: round;
   stroke-linejoin: round;
@@ -52,23 +52,23 @@
 
 .sgt-molecule-bond--thin {
   stroke-width: 1.6;
-  stroke: rgba(0, 128, 109, 0.55);
+  stroke: rgba(32, 45, 96, 0.55);
 }
 
 .sgt-molecule-atom {
   fill: #ffffff;
-  stroke: #00806d;
+  stroke: #202d60;
   stroke-width: 2.5;
 }
 
 .sgt-molecule-atom--hot {
-  fill: #00806d;
+  fill: #202d60;
   stroke: #ffffff;
   stroke-width: 2.5;
 }
 
 .sgt-molecule-label {
-  fill: #00664f;
+  fill: #121936;
   font-size: 24px;
   font-weight: 600;
   letter-spacing: 0.02em;
@@ -76,12 +76,12 @@
 
 .sgt-molecule-ion circle {
   fill: #ffffff;
-  stroke: rgba(0, 128, 109, 0.5);
+  stroke: rgba(32, 45, 96, 0.5);
   stroke-width: 1.5;
 }
 
 .sgt-molecule-ion text {
-  fill: #00806d;
+  fill: #202d60;
   font-size: 18px;
   font-weight: 600;
   text-anchor: middle;

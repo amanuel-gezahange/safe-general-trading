@@ -1,19 +1,19 @@
 
 :root {
 
-    --ink: #142f2b;
+    --ink: #020204;
 
-    --green: #146b59;
+    --brand: #151d3e;
 
     --lime: #d8f07e;
 
-    --muted: #667a74;
+    --muted: #34363e;
 
-    --line: #dce7e2;
+    --line: #e2e4eb;
 
     --bg: #fff;
 
-    --pale: #f1f6f2
+    --pale: #f4f5f8
 }
 
 * {
@@ -113,7 +113,7 @@ h1 em {
 
     font-style: normal;
 
-    color: #2a876d
+    color: #263572
 }
 
 .actions {
@@ -157,7 +157,7 @@ h1 em {
 
 .primary {
 
-    background: #176d58;
+    background: #202d60;
 
     color: white
 }
@@ -166,7 +166,7 @@ h1 em {
 
     background: white;
 
-    color: #153d34
+    color: #04050b
 }
 
 .section {
@@ -187,7 +187,7 @@ h1 em {
 
 .eyebrow.green {
 
-    color: #2a856c
+    color: #25336e
 }
 
 .section h2,
@@ -223,7 +223,7 @@ h1 em {
 
     background: white;
 
-    border: 1px solid #e3ebe4;
+    border: 1px solid #e7e9ee;
 
     border-radius: 13px;
 
@@ -238,14 +238,14 @@ h1 em {
 
 .industry>svg:first-child {
 
-    color: #2e8c73
+    color: #2a3b7e
 }
 
 .industry>span {
 
     font-size: 11px;
 
-    color: #97aaa0
+    color: #797e92
 }
 
 .industry h3 {
@@ -262,7 +262,7 @@ h1 em {
 
 .cta {
 
-    background: #144c3f;
+    background: #080b17;
 
     color: white;
 
@@ -278,7 +278,7 @@ h1 em {
 
 .cta p {
 
-    color: #d1e3d8;
+    color: #dbdee9;
 
     max-width: 560px;
 
@@ -340,7 +340,7 @@ h1 em {
 
 .quoteform select {
 
-    border: 1px solid #d3dfd7;
+    border: 1px solid #d8dae2;
 
     border-radius: 8px;
 
@@ -350,7 +350,7 @@ h1 em {
 
     width: 100%;
 
-    outline-color: #23866c
+    outline-color: #25346f
 }
 
 .quoteform .consent {
@@ -399,7 +399,7 @@ h1 em {
 
     border: 0;
 
-    background: #176d58;
+    background: #202d60;
 
     color: white;
 
@@ -407,7 +407,7 @@ h1 em {
 
     padding: 16px 20px;
 
-    box-shadow: 0 12px 40px #134a3970;
+    box-shadow: 0 12px 40px #1a245070;
 
     font-weight: 800;
 
@@ -425,7 +425,7 @@ h1 em {
 
     border-radius: 16px;
 
-    box-shadow: 0 20px 75px #123c3255;
+    box-shadow: 0 20px 75px #03050a55;
 
     display: flex;
 
@@ -433,13 +433,13 @@ h1 em {
 
     overflow: hidden;
 
-    border: 1px solid #dce8df;
+    border: 1px solid #e3e5ec;
 
 }
 
 .chathead {
 
-    background: #165a49;
+    background: #1a2450;
 
     color: white;
 
@@ -473,7 +473,7 @@ h1 em {
 
     background: white;
 
-    color: #176d58;
+    color: #202d60;
 
     border-radius: 50%;
 
@@ -497,7 +497,7 @@ h1 em {
 
     gap: 7px;
 
-    color: #d2e7dd;
+    color: #dfe2ee;
 
     font-size: 11px;
 
@@ -525,7 +525,7 @@ h1 em {
 
     overflow-y: auto;
 
-    background: #f2f7f4;
+    background: #f5f6f9;
 
     padding: 18px 14px;
 
@@ -563,7 +563,7 @@ h1 em {
 
     border-radius: 50%;
 
-    background: #176d58;
+    background: #202d60;
 
     color: white;
 
@@ -597,7 +597,7 @@ h1 em {
 
     font-size: 10px;
 
-    color: #71867c;
+    color: #43454f;
 
 }
 
@@ -621,9 +621,9 @@ h1 em {
 
     background: white;
 
-    color: #17362d;
+    color: #1b2138;
 
-    border: 1px solid #e0eae3;
+    border: 1px solid #e6e7ee;
 
     border-bottom-left-radius: 4px;
 
@@ -631,9 +631,9 @@ h1 em {
 
 .bubble.user {
 
-    background: #d9eee3;
+    background: #e6e9f4;
 
-    color: #17362d;
+    color: #1b2138;
 
     border-bottom-right-radius: 4px;
 
@@ -647,7 +647,7 @@ h1 em {
 
     padding: 12px 14px 10px;
 
-    border-top: 1px solid #e5ede6;
+    border-top: 1px solid #e9ebf0;
 
 }
 
@@ -659,9 +659,9 @@ h1 em {
 
     gap: 8px;
 
-    background: #f5f8f6;
+    background: #f7f7f9;
 
-    border: 1px solid #e0e9e3;
+    border: 1px solid #e5e7ed;
 
     border-radius: 10px;
 
@@ -679,7 +679,7 @@ h1 em {
 
     border-radius: 8px;
 
-    background: #176d58;
+    background: #202d60;
 
     color: white;
 
@@ -952,7 +952,7 @@ h1 em {
 
         background: #ffffff;
 
-        border-top: 1px solid #e5ede6;
+        border-top: 1px solid #e9ebf0;
 
     }
 
@@ -1038,7 +1038,7 @@ h1 em {
 
     gap: 8px;
 
-    color: #176b55;
+    color: #151d3e;
 
     font-size: 14px;
 
@@ -1068,7 +1068,7 @@ h1 em {
 
     margin: 18px 0 22px;
 
-    color: #102d27;
+    color: #1b2138;
 
 }
 
@@ -1080,7 +1080,7 @@ h1 em {
 
     line-height: 1.8;
 
-    color: #657a73;
+    color: #33363e;
 
 }
 
@@ -1114,7 +1114,7 @@ h1 em {
 
     line-height: 1.9;
 
-    color: #64766f;
+    color: #303138;
 
     margin-bottom: 18px;
 
@@ -1130,13 +1130,13 @@ h1 em {
 
     padding: 20px;
 
-    background: #eef6f0;
+    background: #f3f4f8;
 
-    border: 1px solid #dce8df;
+    border: 1px solid #e3e5ec;
 
     margin-top: 28px;
 
-    color: #176b55;
+    color: #151d3e;
 
     font-size: 14px;
 
@@ -1164,9 +1164,9 @@ h1 em {
 
     padding: 24px;
 
-    background: #f6f9f6;
+    background: #f8f8fa;
 
-    border: 1px solid #e0e9e2;
+    border: 1px solid #e5e6ed;
 
 }
 
@@ -1176,7 +1176,7 @@ h1 em {
 
     margin: 0 0 10px;
 
-    color: #102d27;
+    color: #1b2138;
 
 }
 
@@ -1288,7 +1288,7 @@ h1 em {
 
 .industry-detail-product-heading svg {
 
-    color: #176b55;
+    color: #151d3e;
 
     flex-shrink: 0;
 
@@ -1296,9 +1296,9 @@ h1 em {
 
 .industry-detail-product:hover {
 
-    border-color: #a9c9b6;
+    border-color: #a8afc9;
 
-    background: #edf5ef;
+    background: #f2f3f8;
 
     transform: translateY(-2px);
 
@@ -1306,7 +1306,7 @@ h1 em {
 
 .industry-detail-product:focus-visible {
 
-    outline: 3px solid #176b55;
+    outline: 3px solid #151d3e;
 
     outline-offset: 3px;
 
@@ -1561,7 +1561,7 @@ h1 em {
     align-items: center;
     justify-content: center;
     padding: 80px 20px;
-    background: #f8faf8;
+    background: #f9f9fb;
 }
 
 .quote-success-card {
@@ -1569,7 +1569,7 @@ h1 em {
     max-width: 620px;
     padding: clamp(28px, 5vw, 56px);
     background: #fff;
-    border: 1px solid #e1eae3;
+    border: 1px solid #e6e8ee;
     border-radius: 20px;
     text-align: center;
     box-shadow: 0 12px 35px rgba(0, 0, 0, 0.035);
@@ -1579,8 +1579,8 @@ h1 em {
     width: 82px;
     height: 82px;
     border-radius: 50%;
-    background: #e8f6ed;
-    color: #167447;
+    background: #f1f2f9;
+    color: #182249;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -1592,20 +1592,20 @@ h1 em {
     font-weight: 750;
     line-height: 1.2;
     letter-spacing: -0.8px;
-    color: #153c31;
+    color: #03050a;
     margin: 0 0 18px;
 }
 
 .quote-success-description {
-    color: #52675d;
+    color: #202229;
     font-size: 16px;
     line-height: 1.8;
     margin: 0 0 28px;
 }
 
 .quote-success-next {
-    background: #f3f8f4;
-    border: 1px solid #e1ece4;
+    background: #f6f7fa;
+    border: 1px solid #e7e9f0;
     border-radius: 12px;
     padding: 22px;
     margin-bottom: 32px;
@@ -1613,13 +1613,13 @@ h1 em {
 }
 
 .quote-success-next h2 {
-    color: #153c31;
+    color: #03050a;
     font-size: 16px;
     margin: 0 0 8px;
 }
 
 .quote-success-next p {
-    color: #52675d;
+    color: #202229;
     font-size: 14px;
     line-height: 1.8;
     margin: 0;
@@ -1640,7 +1640,7 @@ h1 em {
 }
 
 .quote-success-actions .btn:not(.primary) {
-    border: 1px solid #d5e3d9;
+    border: 1px solid #dcdfe8;
 }
 
 /* ========================================
@@ -1814,9 +1814,9 @@ h1 em {
     display: block;
     border: 3px solid white;
     border-radius: 50%;
-    background: #e9f6ef;
+    background: #f1f3f9;
     cursor: pointer;
-    box-shadow: 0 10px 30px #123c3240, 0 2px 6px #123c3220;
+    box-shadow: 0 10px 30px #03050a40, 0 2px 6px #03050a20;
     transition: transform .2s ease, box-shadow .2s ease;
     animation: chatPop .4s cubic-bezier(.2, .9, .3, 1.2) both;
 }
@@ -1830,7 +1830,7 @@ h1 em {
 
 .chatfab:hover {
     transform: translateY(-3px) scale(1.04);
-    box-shadow: 0 16px 40px #123c3255, 0 2px 6px #123c3220;
+    box-shadow: 0 16px 40px #03050a55, 0 2px 6px #03050a20;
 }
 
 .chatfab .chatavatardot {
@@ -1846,7 +1846,7 @@ h1 em {
     position: absolute;
     inset: -3px;
     border-radius: 50%;
-    border: 2px solid #1d8a6f;
+    border: 2px solid #283777;
     animation: chatPing 1.8s ease-out infinite;
     pointer-events: none;
 }
@@ -1886,7 +1886,7 @@ h1 em {
     width: 7px;
     height: 7px;
     border-radius: 50%;
-    background: #1d8a6f;
+    background: #283777;
     animation: chatDot 1.2s ease-in-out infinite;
 }
 
@@ -1913,14 +1913,14 @@ h1 em {
     border: 0;
     padding: 12px 16px;
     border-radius: 20px 20px 6px 20px;
-    background: linear-gradient(135deg, #1d8a6f, #145a48);
+    background: linear-gradient(135deg, #283777, #1a2450);
     color: white;
     font: inherit;
     font-size: 14px;
     font-weight: 600;
     line-height: 1.45;
     cursor: pointer;
-    box-shadow: 0 10px 28px #123c3238;
+    box-shadow: 0 10px 28px #03050a38;
     transform-origin: bottom right;
     animation: chatPop .4s cubic-bezier(.2, .9, .3, 1.25) both;
     transition: transform .15s ease;
@@ -1971,13 +1971,13 @@ h1 em {
 }
 
 .chathead {
-    background: linear-gradient(135deg, #1d8a6f, #134a39);
+    background: linear-gradient(135deg, #283777, #1a2450);
     padding: 16px 14px 16px 18px;
 }
 
 .chatavatar {
     position: relative;
-    background: #e9f6ef;
+    background: #f1f3f9;
     border: 2px solid #ffffff55;
 }
 
@@ -1989,7 +1989,7 @@ h1 em {
     height: 11px;
     border-radius: 50%;
     background: #3ddc84;
-    border: 2px solid #165a49;
+    border: 2px solid #1a2450;
 }
 
 .chatheadactions {
@@ -2012,7 +2012,7 @@ h1 em {
 }
 
 .chatmessages {
-    background: #f6f9f7;
+    background: #f8f8fa;
     gap: 14px;
     scroll-behavior: smooth;
 }
@@ -2030,7 +2030,7 @@ h1 em {
 }
 
 .chatmessageavatar {
-    background: linear-gradient(135deg, #1d8a6f, #145a48);
+    background: linear-gradient(135deg, #283777, #1a2450);
 }
 
 .bubble {
@@ -2042,18 +2042,18 @@ h1 em {
 
 .bubble.assistant {
     border: 0;
-    box-shadow: 0 1px 2px #123c3214, 0 2px 8px #123c320d;
+    box-shadow: 0 1px 2px #03050a14, 0 2px 8px #03050a0d;
     border-bottom-left-radius: 6px;
 }
 
 .bubble.user {
-    background: linear-gradient(135deg, #1d8a6f, #176d58);
+    background: linear-gradient(135deg, #283777, #202d60);
     color: white;
     border-bottom-right-radius: 6px;
 }
 
 .bubble a {
-    color: #176d58;
+    color: #202d60;
     font-weight: 700;
     text-decoration: underline;
     text-underline-offset: 2px;
@@ -2073,7 +2073,7 @@ h1 em {
     width: 7px;
     height: 7px;
     border-radius: 50%;
-    background: #8fb3a4;
+    background: #7f87a8;
     animation: chatDot 1.2s ease-in-out infinite;
 }
 
@@ -2094,9 +2094,9 @@ h1 em {
 }
 
 .chatsuggestions button {
-    border: 1px solid #b9d8c9;
+    border: 1px solid #c3c9de;
     background: white;
-    color: #176d58;
+    color: #202d60;
     border-radius: 999px;
     padding: 8px 13px;
     font: inherit;
@@ -2107,8 +2107,8 @@ h1 em {
 }
 
 .chatsuggestions button:hover {
-    background: #e9f5ef;
-    border-color: #176d58;
+    background: #f0f2f8;
+    border-color: #202d60;
     transform: translateY(-1px);
 }
 
@@ -2124,8 +2124,8 @@ h1 em {
 }
 
 .chatinput:focus-within {
-    border-color: #1d8a6f;
-    box-shadow: 0 0 0 3px #1d8a6f22;
+    border-color: #283777;
+    box-shadow: 0 0 0 3px #28377722;
     background: white;
 }
 
@@ -2141,7 +2141,7 @@ h1 em {
     font-size: 13.5px;
     line-height: 1.4;
     max-height: 120px;
-    color: #17362d;
+    color: #1b2138;
 }
 
 .chatinput button {
@@ -2154,7 +2154,7 @@ h1 em {
 }
 
 .chatinput button:disabled {
-    background: #c4d6cd;
+    background: #c7cad8;
     cursor: default;
 }
 
@@ -2176,11 +2176,11 @@ h1 em {
     gap: 6px;
     font-size: 11.5px;
     font-weight: 800;
-    color: #176d58;
+    color: #202d60;
 }
 
 .chatfoot small {
-    color: #81918a;
+    color: #81879a;
     font-size: 10px;
 }
 
@@ -2264,4 +2264,50 @@ h1 em {
     .chatfab.attention::before {
         animation: none;
     }
+}
+
+/* ---------- Chat accent: the logo's purple-to-blue ----------
+   The site is navy; the chat uses the logo's brighter colours so the
+   launcher and conversation stand out. Both ends keep white text readable. */
+
+.chathead,
+.chatmessageavatar,
+.bubble.user,
+.chatteaserbubble {
+    background: linear-gradient(135deg, #5b3dd3, #4867e1);
+}
+
+.chatinput button {
+    background: #4867e1;
+}
+
+.chatinput button:disabled {
+    background: #c7cad8;
+}
+
+.chatavatardot {
+    border-color: #5b3dd3;
+}
+
+.chatfab.attention::before {
+    border-color: #4867e1;
+}
+
+.chatfabtyping i {
+    background: #4867e1;
+}
+
+.bubble.assistant a,
+.chatfoot a,
+.chatsuggestions button {
+    color: #3f55c8;
+}
+
+.chatsuggestions button:hover {
+    border-color: #4867e1;
+}
+
+.chatinput:focus-within {
+    border-color: #4867e1;
+    box-shadow: 0 0 0 3px #4867e122;
 }

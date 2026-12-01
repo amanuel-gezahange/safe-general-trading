@@ -6,8 +6,8 @@
    ===================================================== */
 
 :root {
-  --sgt-green: #00806d;
-  --sgt-green-dark: #006657;
+  --sgt-brand: #202d60;
+  --sgt-brand-dark: #121936;
   --sgt-ink: #333333;
   --sgt-text: #444444;
   --sgt-muted: #666666; /* ≥ 4.5:1 on #f7f7f7 */
@@ -50,7 +50,7 @@ h4 {
 .sgt-eyebrow {
   display: block;
   margin-bottom: 10px;
-  color: var(--sgt-green);
+  color: var(--sgt-brand);
   font-size: 13px;
   font-weight: 700;
   letter-spacing: 0.16em;
@@ -101,9 +101,9 @@ h4 {
   gap: 10px;
   min-height: 48px;
   padding: 12px 24px;
-  border: 1px solid var(--sgt-green);
+  border: 1px solid var(--sgt-brand);
   border-radius: 0;
-  background: var(--sgt-green);
+  background: var(--sgt-brand);
   color: #ffffff;
   font-family: inherit;
   font-size: 14px;
@@ -116,18 +116,18 @@ h4 {
 }
 
 .sgt-btn:hover {
-  background: var(--sgt-green-dark);
-  border-color: var(--sgt-green-dark);
+  background: var(--sgt-brand-dark);
+  border-color: var(--sgt-brand-dark);
   color: #ffffff;
 }
 
 .sgt-btn--outline {
   background: #ffffff;
-  color: var(--sgt-green);
+  color: var(--sgt-brand);
 }
 
 .sgt-btn--outline:hover {
-  background: var(--sgt-green);
+  background: var(--sgt-brand);
   color: #ffffff;
 }
 
@@ -144,7 +144,7 @@ h4 {
   display: inline-flex;
   align-items: center;
   gap: 14px;
-  color: var(--sgt-green);
+  color: var(--sgt-brand);
   font-size: 14px;
   font-weight: 500;
   letter-spacing: 0.14em;
@@ -164,8 +164,8 @@ h4 {
 }
 
 .sgt-viewmore:hover .sgt-viewmore-icon {
-  background: var(--sgt-green);
-  border-color: var(--sgt-green);
+  background: var(--sgt-brand);
+  border-color: var(--sgt-brand);
   color: #ffffff;
 }
 
@@ -176,7 +176,7 @@ h4 {
 .sgt-viewmore--light:hover .sgt-viewmore-icon {
   background: #ffffff;
   border-color: #ffffff;
-  color: var(--sgt-green);
+  color: var(--sgt-brand);
 }
 
 /* ---------- Breadcrumb ---------- */
@@ -210,7 +210,7 @@ h4 {
 }
 
 .sgt-breadcrumb a:hover {
-  color: var(--sgt-green);
+  color: var(--sgt-brand);
 }
 
 .sgt-breadcrumb svg {
@@ -241,7 +241,7 @@ h4 {
 
 .sgt-pagehero .sgt-pagehero-title {
   margin: 0 0 14px;
-  color: var(--sgt-green);
+  color: var(--sgt-brand);
   font-size: clamp(40px, 5.6vw, 72px);
   font-weight: 400;
   line-height: 1.15;
@@ -250,7 +250,7 @@ h4 {
 
 .sgt-pagehero-subtitle {
   margin: 0 0 26px;
-  color: var(--sgt-green);
+  color: var(--sgt-brand);
   font-size: 18px;
   letter-spacing: 0.02em;
 }
@@ -325,7 +325,7 @@ h1.sgt-pagehero-subtitle {
   flex-direction: column;
   gap: 4px;
   min-width: 0;
-  color: var(--sgt-green);
+  color: var(--sgt-brand);
   font-size: 16px;
   font-weight: 700;
   line-height: 1.3;
@@ -341,7 +341,7 @@ h1.sgt-pagehero-subtitle {
 
 .sgt-tile-icon {
   flex-shrink: 0;
-  color: var(--sgt-green);
+  color: var(--sgt-brand);
   transition: transform 0.25s ease;
 }
 
@@ -379,7 +379,7 @@ h1.sgt-pagehero-subtitle {
 .sgt-breadcrumb a:focus-visible,
 .sgt-tile:focus-visible,
 .sgt-tile > summary:focus-visible {
-  outline: 2px solid var(--sgt-green);
+  outline: 2px solid var(--sgt-brand);
   outline-offset: 3px;
 }
 
@@ -475,7 +475,7 @@ h1.sgt-pagehero-subtitle {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  color: var(--sgt-green);
+  color: var(--sgt-brand);
   font-size: 15px;
   letter-spacing: 0.08em;
   text-decoration: none;
@@ -486,7 +486,7 @@ h1.sgt-pagehero-subtitle {
 }
 
 .sgt-pagefoot-link:focus-visible {
-  outline: 2px solid var(--sgt-green);
+  outline: 2px solid var(--sgt-brand);
   outline-offset: 3px;
 }
 
@@ -501,11 +501,11 @@ h1.sgt-pagehero-subtitle {
   letter-spacing: 0.12em;
 }
 
-/* White button on dark/green backgrounds */
+/* White button on dark/brand-colour backgrounds */
 .sgt-btn--light {
   border-color: #ffffff;
   background: #ffffff;
-  color: var(--sgt-green);
+  color: var(--sgt-brand);
 }
 
 .sgt-btn--light:hover {
@@ -569,7 +569,7 @@ h1.sgt-pagehero-subtitle {
   display: block;
   padding: 11px 0;
   border-bottom: 1px solid var(--sgt-line);
-  color: var(--sgt-green);
+  color: var(--sgt-brand);
   font-size: 15px;
   font-weight: 700;
   letter-spacing: 0.06em;
@@ -581,7 +581,7 @@ h1.sgt-pagehero-subtitle {
 }
 
 .sgt-hero-list a:focus-visible {
-  outline: 2px solid var(--sgt-green);
+  outline: 2px solid var(--sgt-brand);
   outline-offset: 2px;
 }
 
@@ -612,18 +612,18 @@ h1.sgt-pagehero-subtitle {
   padding: 6px 12px;
   border: 1px solid var(--sgt-line);
   background: #ffffff;
-  color: var(--sgt-green);
+  color: var(--sgt-brand);
   font-size: 13px;
   letter-spacing: 0.03em;
   text-decoration: none;
 }
 
 .sgt-fields-related a:hover {
-  border-color: var(--sgt-green);
+  border-color: var(--sgt-brand);
 }
 
 .sgt-fields-related a:focus-visible {
-  outline: 2px solid var(--sgt-green);
+  outline: 2px solid var(--sgt-brand);
   outline-offset: 2px;
 }
 

@@ -27,7 +27,7 @@
 }
 
 .sgt-expand-summary:focus-visible {
-  outline: 2px solid var(--sgt-green, #00806d);
+  outline: 2px solid var(--sgt-brand, #202d60);
   outline-offset: 2px;
 }
 
@@ -39,7 +39,7 @@
 }
 
 .sgt-expand-title {
-  color: var(--sgt-green, #00806d);
+  color: var(--sgt-brand, #202d60);
   font-size: 17px;
   font-weight: 700;
   line-height: 1.4;
@@ -55,7 +55,7 @@
 
 .sgt-expand-icon {
   flex-shrink: 0;
-  color: var(--sgt-green, #00806d);
+  color: var(--sgt-brand, #202d60);
   transition: transform 0.25s ease;
 }
 

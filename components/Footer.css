@@ -3,7 +3,7 @@
    ========================================= */
 
 .sgt-footer-band {
-  background: var(--sgt-green, #00806d);
+  background: var(--sgt-brand, #202d60);
   color: #ffffff;
 }
 
