@@ -32,7 +32,14 @@ type PageHeroProps = {
   subtitle?: ReactNode;
   eyebrow?: string;
   image?: string;
+  /** Alt text for the photo; leave unset when it is purely decorative. */
+  imageAlt?: string;
   imagePriority?: boolean;
+  /**
+   * Make the subtitle the page's <h1> and the title a plain paragraph.
+   * Looks identical; used on the homepage so the company name is the heading.
+   */
+  subtitleIsHeading?: boolean;
   /** Custom visual (e.g. a graphic) shown in the curved frame instead of a photo. */
   media?: ReactNode;
   /** Body copy and/or action buttons. */
@@ -45,11 +52,15 @@ export default function PageHero({
   subtitle,
   eyebrow,
   image,
+  imageAlt = "",
   imagePriority = true,
+  subtitleIsHeading = false,
   media,
   children,
 }: PageHeroProps) {
   const hasVisual = Boolean(image || media);
+  const TitleTag = subtitleIsHeading ? "p" : "h1";
+  const SubtitleTag = subtitleIsHeading ? "h1" : "p";
 
   return (
     <section
@@ -57,8 +68,10 @@ export default function PageHero({
     >
       <div className="sgt-pagehero-text">
         {eyebrow && <span className="sgt-eyebrow">{eyebrow}</span>}
-        <h1>{title}</h1>
-        {subtitle && <p className="sgt-pagehero-subtitle">{subtitle}</p>}
+        <TitleTag className="sgt-pagehero-title">{title}</TitleTag>
+        {subtitle && (
+          <SubtitleTag className="sgt-pagehero-subtitle">{subtitle}</SubtitleTag>
+        )}
         {children}
       </div>
 
@@ -68,7 +81,7 @@ export default function PageHero({
         <div className="sgt-pagehero-image">
           <Image
             src={image}
-            alt=""
+            alt={imageAlt}
             fill
             priority={imagePriority}
             sizes="(max-width: 900px) 90vw, 58vw"

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { company } from "@/lib/data";
+import { company, products } from "@/lib/data";
 
 type PageMetaInput = {
   title: string;
@@ -55,9 +55,10 @@ export const siteJsonLd = {
       "@type": "Organization",
       "@id": absolute("/#organization"),
       name: company.name,
-      alternateName: company.short,
+      alternateName: company.alternateNames,
       url: absolute("/"),
-      logo: absolute("/apple-icon"),
+      logo: absolute("/apple-icon.png"),
+      ...(company.social.length ? { sameAs: company.social } : {}),
       foundingDate: String(company.established),
       email: company.email,
       telephone: company.phones[0],
@@ -81,7 +82,9 @@ export const siteJsonLd = {
       "@type": "WebSite",
       "@id": absolute("/#website"),
       url: absolute("/"),
-      name: company.name,
+      // Google takes the site name shown in results from here.
+      name: company.brand,
+      alternateName: [company.name, ...company.alternateNames.slice(1)],
       publisher: { "@id": absolute("/#organization") },
       potentialAction: {
         "@type": "SearchAction",
@@ -102,6 +105,27 @@ export function breadcrumbJsonLd(items: { label: string; href?: string }[]) {
       position: index + 1,
       name: item.label,
       ...(item.href ? { item: absolute(item.href) } : {}),
+    })),
+  };
+}
+
+/** schema.org Product for a product detail page. */
+export function productJsonLd(product: (typeof products)[number]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    "@id": absolute(`/products/${product.slug}#product`),
+    name: product.name,
+    alternateName: product.chemicalName,
+    description: product.description,
+    category: product.category,
+    image: absolute(product.image),
+    url: absolute(`/products/${product.slug}`),
+    brand: { "@id": absolute("/#organization") },
+    additionalProperty: product.specs.map((spec) => ({
+      "@type": "PropertyValue",
+      name: spec.label,
+      value: spec.value,
     })),
   };
 }

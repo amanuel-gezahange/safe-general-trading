@@ -4,7 +4,7 @@
 
 /* Hero headline sized to keep two short lines on desktop */
 
-.sgt-home .sgt-pagehero h1 {
+.sgt-home .sgt-pagehero .sgt-pagehero-title {
   font-size: clamp(38px, 4.4vw, 58px);
 }
 

@@ -2,12 +2,16 @@
 export const company = {
   name: "Safe General Trading PLC",
   short: "SGT PLC",
+  /** Name without the legal suffix, as people search for it. */
+  brand: "Safe General Trading",
+  /** Other names people use; declared to search engines as the same company. */
+  alternateNames: ["Safe General Trading", "Safe General", "SGT", "SGT PLC"],
   established: 2026,
   /**
-   * Public site URL (no trailing slash). Set NEXT_PUBLIC_SITE_URL in Netlify
-   * when the custom domain goes live, e.g. https://safegeneraltrading.com
+   * Public site URL (no trailing slash). NEXT_PUBLIC_SITE_URL overrides it,
+   * e.g. for a preview deployment.
    */
-  domain: (process.env.NEXT_PUBLIC_SITE_URL || "https://safe-general-trading.netlify.app").replace(/\/$/, ""),
+  domain: (process.env.NEXT_PUBLIC_SITE_URL || "https://safegeneraltrading.com").replace(/\/$/, ""),
   manager: "Yonas Mekonnen",
   address: {
     city: "Addis Ababa",
@@ -17,6 +21,8 @@ export const company = {
   email: "sanoymekonnen85@gmail.com",
   phones: ["+251913033179", "+251911447609", "+251965209944"],
   whatsapp: ["251913033179", "251911447609"],
+  /** Public profile URLs (LinkedIn, Facebook, Telegram…); feeds schema.org sameAs. */
+  social: [] as string[],
 };
 
 export const whatsappLink = (message: string) =>

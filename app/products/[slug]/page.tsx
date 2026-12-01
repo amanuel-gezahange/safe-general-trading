@@ -1,7 +1,8 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import type { Metadata } from "next";
-import { pageMetadata } from "@/lib/seo";
+import { pageMetadata, productJsonLd } from "@/lib/seo";
+import JsonLd from "@/components/JsonLd";
 import { ArrowUpRight, CheckCircle2, Info, MessageCircle, Package } from "lucide-react";
 
 import PageHero, { Breadcrumb } from "@/components/PageHero";
@@ -52,6 +53,8 @@ export default async function ProductPage({ params }: Props) {
 
   return (
     <main>
+      <JsonLd data={productJsonLd(product)} />
+
       <Breadcrumb
         items={[
           { label: "Home", href: "/" },
@@ -65,6 +68,7 @@ export default async function ProductPage({ params }: Props) {
         title={product.name}
         subtitle={product.fullName}
         image={product.image}
+        imageAlt={`Illustrative image of ${product.name}`}
       >
         <dl className="sgt-detail-function">
           <dt>Chemical Function</dt>

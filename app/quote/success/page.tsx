@@ -4,7 +4,7 @@ import { CheckCircle2, ArrowRight, Home } from "lucide-react";
 import "../quote.css";
 
 export const metadata: Metadata = {
-    title: "Inquiry Submitted | SGT PLC",
+    title: "Inquiry Submitted",
     robots: {
         index: false,
         follow: false,

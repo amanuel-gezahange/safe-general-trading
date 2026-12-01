@@ -76,12 +76,15 @@ export default function Home() {
           </>
         }
         subtitle={company.name}
+        subtitleIsHeading
         media={<MoleculeArt />}
       >
         <div className="sgt-copy">
           <p>
-            Trusted importer of high-purity industrial chemicals and
-            specialty raw materials since {company.established}.
+            Safe General Trading (SGT) is an {company.address.city}-based
+            importer and distributor of high-purity industrial chemicals and
+            specialty raw materials, serving manufacturers across{" "}
+            {company.address.country} since {company.established}.
           </p>
         </div>
 

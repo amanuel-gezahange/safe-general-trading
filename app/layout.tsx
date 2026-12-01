@@ -17,9 +17,10 @@ export const metadata: Metadata = {
         google: "FDTFft03l_Z7C9iqSSGtBclHd_sV1Y79CVMp1OotcKY",
     },
     metadataBase: new URL(company.domain),
+    applicationName: company.brand,
     title: {
         default: "Safe General Trading PLC | Chemical Importer in Ethiopia",
-        template: "%s | SGT PLC",
+        template: `%s | ${company.brand}`,
     },
     description:
         "Addis Ababa importer of high-purity LABSA, SLES, caustic soda, soda ash, refined glycerin and liquid paraffin for manufacturers in Ethiopia. COA-verified.",
