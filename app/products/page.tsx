@@ -8,7 +8,7 @@ import { products } from "@/lib/data";
 export const metadata: Metadata = pageMetadata({
   title: "LABSA, SLES, Caustic Soda & Glycerin in Ethiopia",
   description:
-    "Buy industrial chemicals and raw materials in Addis Ababa, Ethiopia: LABSA, SLES, caustic soda, soda ash, glycerin, liquid paraffin. Wholesale supply with COA.",
+    "Buy industrial chemicals in Addis Ababa, Ethiopia: LABSA, SLES, caustic soda, soda ash, glycerin, carbon black, titanium dioxide, solvents, acids. Wholesale with COA.",
   keywords: products.flatMap((product) => [product.shortName, ...product.aliases]),
   path: "/products",
 });
@@ -27,11 +27,12 @@ export default function Products() {
         <div className="sgt-copy">
           <p>
             Industrial chemicals and raw materials for manufacturers in
-            Ethiopia: surfactants, industrial alkalis, glycerin, and refined
-            mineral oils, sourced directly from verified international
-            manufacturers and supplied wholesale from Addis Ababa.
-            Open any product for full technical parameters, applications, and
-            packaging options.
+            Ethiopia: surfactants, alkalis, acids, solvents, pigments and
+            fillers, rubber, leather and textile chemicals, water treatment
+            chemicals, glycerin, and refined mineral oils, sourced directly
+            from verified international manufacturers and supplied wholesale
+            from Addis Ababa. Open any product for technical details and
+            applications.
           </p>
         </div>
       </PageHero>

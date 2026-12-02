@@ -135,3 +135,16 @@
   line-height: 1.7;
   letter-spacing: 0.04em;
 }
+
+/* Photo attribution for freely licensed images */
+.sgt-detail-credit {
+  margin: 18px 0 0;
+  color: var(--sgt-muted, #666);
+  font-size: 12px;
+  letter-spacing: 0.02em;
+}
+
+.sgt-detail-credit a {
+  color: inherit;
+  text-decoration: underline;
+}

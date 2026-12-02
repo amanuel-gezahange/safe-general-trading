@@ -14,6 +14,7 @@ import {
 
 import PageHero, { Breadcrumb } from "@/components/PageHero";
 import Expandable, { ExpandableList } from "@/components/Expandable";
+import TileArt from "@/components/TileArt";
 import { businessFields, company, products, whatsappLink } from "@/lib/data";
 import "./product-detail.css";
 
@@ -57,7 +58,7 @@ export default async function ProductPage({ params }: Props) {
 
   // Sectors that use this product, and the other products those sectors buy.
   const fields = businessFields.filter((field) =>
-    (field.products as readonly string[]).includes(product.slug)
+    field.products.includes(product.slug)
   );
   const relatedSlugs = new Set<string>(fields.flatMap((field) => field.products));
   const related = products.filter(
@@ -82,6 +83,13 @@ export default async function ProductPage({ params }: Props) {
         subtitle={product.fullName}
         image={product.image}
         imageAlt={`Illustrative image of ${product.name}`}
+        media={
+          product.image ? undefined : (
+            <TileArt hero badge={product.badge}>
+              {product.symbol}
+            </TileArt>
+          )
+        }
       >
         <dl className="sgt-detail-function">
           <dt>Chemical Function</dt>
@@ -160,24 +168,36 @@ export default async function ProductPage({ params }: Props) {
               </ul>
             </Expandable>
 
-            <Expandable
-              title="Packaging Options"
-              teaser={`${optionCount} ${optionCount === 1 ? "option" : "options"} available`}
-            >
-              <ul className="sgt-detail-list">
-                {product.packaging.map((pack) => (
-                  <li key={pack}>
-                    <Package size={18} aria-hidden="true" />
-                    <span>{pack}</span>
-                  </li>
-                ))}
-              </ul>
-              <p className="sgt-detail-note">
-                Contact our sales team for current stock, lead times, and bulk
-                order pricing.
-              </p>
-            </Expandable>
+            {optionCount > 0 && (
+              <Expandable
+                title="Packaging Options"
+                teaser={`${optionCount} ${optionCount === 1 ? "option" : "options"} available`}
+              >
+                <ul className="sgt-detail-list">
+                  {product.packaging.map((pack) => (
+                    <li key={pack}>
+                      <Package size={18} aria-hidden="true" />
+                      <span>{pack}</span>
+                    </li>
+                  ))}
+                </ul>
+                <p className="sgt-detail-note">
+                  Contact our sales team for current stock, lead times, and bulk
+                  order pricing.
+                </p>
+              </Expandable>
+            )}
           </ExpandableList>
+
+          {product.imageCredit && (
+            <p className="sgt-detail-credit">
+              Illustrative photo:{" "}
+              <a href={product.imageCredit.source} target="_blank" rel="noopener noreferrer">
+                {product.imageCredit.author}
+              </a>
+              , {product.imageCredit.license}, via Wikimedia Commons.
+            </p>
+          )}
 
           <div className="sgt-detail-notice" data-reveal>
             <Info size={20} aria-hidden="true" />

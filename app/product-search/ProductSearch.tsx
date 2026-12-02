@@ -49,7 +49,7 @@ export default function ProductSearch({
 
     return products.filter((product) => {
       if (group && product.group !== group) return false;
-      if (field && !(field.products as readonly string[]).includes(product.slug)) {
+      if (field && !field.products.includes(product.slug)) {
         return false;
       }
 
@@ -97,7 +97,7 @@ export default function ProductSearch({
               type="search"
               value={query}
               onChange={(event) => setQuery(event.target.value)}
-              placeholder="e.g. LABSA, glycerin, soap"
+              placeholder="e.g. LABSA, carbon black, tanning"
               autoComplete="off"
             />
           </div>

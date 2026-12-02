@@ -17,6 +17,6 @@ export default async function ProductOgImage({ params }: { params: Promise<{ slu
     eyebrow: product.category,
     title: product.name,
     subtitle: `${product.fullName}. ${product.function}`,
-    tiles: product.packaging.slice(0, 3),
+    tiles: (product.packaging.length ? product.packaging : product.uses).slice(0, 3),
   });
 }

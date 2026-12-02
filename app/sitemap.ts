@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 import { businessFields, company, products } from "@/lib/data";
 
 /** Date the site content last changed — update when content is edited. */
-const CONTENT_UPDATED = new Date("2026-11-30");
+const CONTENT_UPDATED = new Date("2026-12-01");
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const page = (path: string, priority: number): MetadataRoute.Sitemap[number] => ({

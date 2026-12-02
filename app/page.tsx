@@ -6,7 +6,7 @@ import PageHero from "@/components/PageHero";
 import SearchForm from "@/components/SearchForm";
 import MoleculeArt from "@/components/MoleculeArt";
 import { CompanyFacts } from "@/components/SupplyChain";
-import { businessFields, company, products, whatsappLink } from "@/lib/data";
+import { businessFields, company, featuredProducts, products, whatsappLink } from "@/lib/data";
 import "./home.css";
 
 type OverviewCard = {
@@ -41,7 +41,7 @@ const overview: OverviewCard[] = [
   {
     title: "Featured Products",
     lead: "Quick Access",
-    links: products.map((product) => ({
+    links: featuredProducts.map((product) => ({
       label: product.name,
       detail: product.chemicalName,
       href: `/products/${product.slug}`,
@@ -150,12 +150,14 @@ export default function Home() {
             <p>
               {company.name} is a chemical importer, supplier and distributor
               based in {company.address.city}. We import industrial chemicals
-              and raw materials (surfactants, alkalis, refined glycerin and
+              and raw materials (surfactants, alkalis, acids, solvents,
+              pigments, rubber and leather chemicals, refined glycerin and
               liquid paraffin) directly from verified international
               manufacturers and supply them in bulk and wholesale quantities
-              to detergent, soap, cosmetic and pharmaceutical producers
-              across {company.address.country}, with a Certificate of
-              Analysis for every batch.
+              to detergent, soap, cosmetic, pharmaceutical, rubber, leather,
+              textile, paint and water treatment operations across{" "}
+              {company.address.country}, with a Certificate of Analysis for
+              every batch.
             </p>
           </div>
 

@@ -1,5 +1,5 @@
 import { ImageResponse } from "next/og";
-import { company, products } from "@/lib/data";
+import { company, featuredProducts } from "@/lib/data";
 import { LogoImage } from "@/lib/logo";
 
 /** Standard social-share image size (WhatsApp, Telegram, Facebook, LinkedIn, X). */
@@ -21,7 +21,7 @@ export function renderOgImage({
   eyebrow,
   title,
   subtitle,
-  tiles = products.map((product) => product.name),
+  tiles = featuredProducts.map((product) => product.name),
 }: OgOptions) {
   return new ImageResponse(
     (

@@ -2,19 +2,24 @@ import Link from "next/link";
 import Image from "next/image";
 import { ChevronRight } from "lucide-react";
 import type { Product } from "@/lib/data";
+import TileArt from "@/components/TileArt";
 
-/** Image tile with a grey title bar; the whole tile links to the product. */
+/** Image (or graphic) tile with a grey title bar; the whole tile links to the product. */
 export default function ProductCard({ product }: { product: Product }) {
     return (
         <Link href={`/products/${product.slug}`} className="sgt-tile">
             <span className="sgt-tile-image">
-                <Image
-                    src={product.image}
-                    alt={`Illustrative image of ${product.name}`}
-                    fill
-                    sizes="(max-width: 650px) 100vw, (max-width: 1100px) 50vw, 25vw"
-                    style={{ objectFit: "cover" }}
-                />
+                {product.image ? (
+                    <Image
+                        src={product.image}
+                        alt={`Illustrative image of ${product.name}`}
+                        fill
+                        sizes="(max-width: 650px) 100vw, (max-width: 1100px) 50vw, 25vw"
+                        style={{ objectFit: "cover" }}
+                    />
+                ) : (
+                    <TileArt badge={product.badge}>{product.symbol}</TileArt>
+                )}
             </span>
 
             <span className="sgt-tile-bar">

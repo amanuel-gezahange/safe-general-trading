@@ -8,20 +8,22 @@ import PageHero, { Breadcrumb } from "@/components/PageHero";
 import ContactBand from "@/components/ContactBand";
 import OpenOnHash from "@/components/OpenOnHash";
 import SectorGrid from "@/components/SectorGrid";
+import TileArt from "@/components/TileArt";
+import FieldIcon from "@/components/FieldIcon";
 import { businessFields, products } from "@/lib/data";
 import "./business-fields.css";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Chemicals for Detergent, Cosmetic & Soap Makers",
+  title: "Chemicals for Detergent, Rubber, Leather & Paint Makers",
   description:
-    "Chemical raw materials for Ethiopian detergent, personal care, pharmaceutical, soap and industrial manufacturers: LABSA, SLES, caustic soda, glycerin, paraffin.",
+    "Chemical raw materials for Ethiopian detergent, soap, cosmetic, rubber, leather, textile, paint, construction and water treatment industries.",
   path: "/business-fields",
 });
 
 const fields = businessFields.map((field) => ({
   ...field,
   relatedProducts: products.filter((product) =>
-    (field.products as readonly string[]).includes(product.slug)
+    field.products.includes(product.slug)
   ),
 }));
 
@@ -62,13 +64,19 @@ export default function BusinessFieldsPage() {
               <details key={field.slug} id={field.slug} className="sgt-tile">
                 <summary>
                   <span className="sgt-tile-image">
-                    <Image
-                      src={field.image}
-                      alt=""
-                      fill
-                      sizes="(max-width: 650px) 100vw, (max-width: 1100px) 50vw, 25vw"
-                      style={{ objectFit: "cover" }}
-                    />
+                    {field.image ? (
+                      <Image
+                        src={field.image}
+                        alt=""
+                        fill
+                        sizes="(max-width: 650px) 100vw, (max-width: 1100px) 50vw, 25vw"
+                        style={{ objectFit: "cover" }}
+                      />
+                    ) : (
+                      <TileArt>
+                        <FieldIcon slug={field.slug} size={64} />
+                      </TileArt>
+                    )}
                   </span>
                   <span className="sgt-tile-bar">
                     <span className="sgt-tile-title">{field.title}</span>

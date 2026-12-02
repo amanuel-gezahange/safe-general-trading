@@ -7,6 +7,8 @@ import PageHero, { Breadcrumb } from "@/components/PageHero";
 import ProductCard from "@/components/ProductCard";
 import Expandable, { ExpandableList } from "@/components/Expandable";
 import ContactBand from "@/components/ContactBand";
+import TileArt from "@/components/TileArt";
+import FieldIcon from "@/components/FieldIcon";
 import { businessFields, company, products } from "@/lib/data";
 import { clip, pageMetadata } from "@/lib/seo";
 
@@ -21,7 +23,7 @@ const findField = (slug: string) => {
   return {
     ...field,
     related: products.filter((product) =>
-      (field.products as readonly string[]).includes(product.slug)
+      field.products.includes(product.slug)
     ),
   };
 };
@@ -73,6 +75,13 @@ export default async function BusinessFieldPage({ params }: Props) {
         eyebrow={field.title}
         title={`${field.keyword} in Ethiopia`}
         image={field.image}
+        media={
+          field.image ? undefined : (
+            <TileArt hero>
+              <FieldIcon slug={field.slug} size={120} />
+            </TileArt>
+          )
+        }
       >
         <div className="sgt-copy">
           <p>{field.description}</p>

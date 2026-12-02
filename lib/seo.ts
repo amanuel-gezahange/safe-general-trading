@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { company, products } from "@/lib/data";
+import { company, type Product } from "@/lib/data";
 
 type PageMetaInput = {
   title: string;
@@ -120,7 +120,7 @@ export function breadcrumbJsonLd(items: { label: string; href?: string }[]) {
 }
 
 /** schema.org Product for a product detail page. */
-export function productJsonLd(product: (typeof products)[number]) {
+export function productJsonLd(product: Product) {
   return {
     "@context": "https://schema.org",
     "@type": "Product",
@@ -134,7 +134,7 @@ export function productJsonLd(product: (typeof products)[number]) {
     ],
     description: product.description,
     category: product.category,
-    image: absolute(product.image),
+    ...(product.image ? { image: absolute(product.image) } : {}),
     url: absolute(`/products/${product.slug}`),
     brand: { "@id": absolute("/#organization") },
     additionalProperty: product.specs.map((spec) => ({

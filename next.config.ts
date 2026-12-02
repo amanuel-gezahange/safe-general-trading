@@ -7,7 +7,8 @@ const nextConfig: NextConfig = {
     return [
       // Old industry pages (pre-redesign) → current Business Fields page
       { source: "/industries", destination: "/business-fields", permanent: true },
-      { source: "/industries/:slug*", destination: "/business-fields", permanent: true },
+      // No dots in the slug, so the photos in public/industries/ are not redirected.
+      { source: "/industries/:slug([^./]+)", destination: "/business-fields", permanent: true },
     ];
   },
 };

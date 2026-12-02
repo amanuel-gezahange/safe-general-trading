@@ -1,16 +1,7 @@
-import type { LucideIcon } from "lucide-react";
-import { Cog, Droplets, Pill, Sparkles, SprayCan } from "lucide-react";
 import { businessFields } from "@/lib/data";
+import FieldIcon from "@/components/FieldIcon";
 import "./SupplyChain.css";
 import "./ProductLineup.css";
-
-const icons: Record<string, LucideIcon> = {
-  detergents: SprayCan,
-  "personal-care": Sparkles,
-  pharmaceuticals: Pill,
-  soaps: Droplets,
-  industrial: Cog,
-};
 
 /**
  * Brand graphic: the business fields as icon tiles.
@@ -21,7 +12,6 @@ export default function SectorGrid() {
     <div className="sgt-chain sgt-lineup">
       <ul className="sgt-lineup-grid" aria-label="Industries we serve">
         {businessFields.map((field, index) => {
-          const Icon = icons[field.slug] ?? Cog;
           const count = field.products.length;
 
           return (
@@ -37,7 +27,7 @@ export default function SectorGrid() {
                   <span>{count} products</span>
                 </span>
                 <span className="sgt-lineup-icon" aria-hidden="true">
-                  <Icon size={30} strokeWidth={1.5} />
+                  <FieldIcon slug={field.slug} />
                 </span>
                 <span className="sgt-lineup-name" aria-hidden="true">
                   {field.shortTitle}

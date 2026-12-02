@@ -4,14 +4,14 @@ import "./SupplyChain.css";
 import "./ProductLineup.css";
 
 /**
- * Brand graphic: the full product range as periodic-table-style tiles.
+ * Brand graphic: the first nine products as periodic-table-style tiles.
  * Each tile links to its product page.
  */
 export default function ProductLineup() {
   return (
     <div className="sgt-chain sgt-lineup">
       <ul className="sgt-lineup-grid" aria-label="Our products">
-        {products.map((product, index) => (
+        {products.slice(0, 9).map((product, index) => (
           <li key={product.slug}>
             <Link
               href={`/products/${product.slug}`}

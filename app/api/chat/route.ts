@@ -32,10 +32,23 @@ const productCatalog = products
             `About: ${product.description}`,
             `Specs: ${product.specs.map((spec) => `${spec.label} ${spec.value}`).join("; ")}`,
             `Uses: ${product.uses.join(", ")}`,
-            `Packaging: ${product.packaging.join(", ")}`,
+            product.packaging.length
+                ? `Packaging: ${product.packaging.join(", ")}`
+                : "Packaging: confirmed by sales",
         ].join("\n"),
     )
     .join("\n\n");
+
+// Product names grouped by product line, for the "what do you sell" reply.
+const productLines = Array.from(new Set(products.map((product) => product.group)))
+    .map(
+        (group) =>
+            `${group}: ${products
+                .filter((product) => product.group === group)
+                .map((product) => product.name)
+                .join(", ")}`,
+    )
+    .join("\n");
 
 const companyInfo = [
     `${company.name} (${company.short}), established ${company.established}`,
@@ -194,17 +207,11 @@ The chat shows plain text only. Never use Markdown tables,
 headings, code blocks, HTML or Markdown links.
 
 When asked what products you sell, reply exactly in this form,
-names only, one per line, no descriptions:
+names only, one product line per line, no descriptions:
 
-We offer seven chemical products:
+We supply ${products.length} chemical products:
 
-1. LABSA 96%
-2. SLES 70%
-3. Caustic Soda Flakes 99%
-4. Soda Ash Light 99.2%
-5. Refined Glycerin 99.5%
-6. Light Liquid Paraffin
-7. Heavy Liquid Paraffin
+${productLines}
 
 Would you like details about any of them?
 
