@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { pageMetadata } from "@/lib/seo";
+import { pageMetadata, productListJsonLd } from "@/lib/seo";
+import JsonLd from "@/components/JsonLd";
 import ProductCard from "@/components/ProductCard";
 import PageHero, { Breadcrumb } from "@/components/PageHero";
 import ProductLineup from "@/components/ProductLineup";
@@ -16,6 +17,7 @@ export const metadata: Metadata = pageMetadata({
 export default function Products() {
   return (
     <main>
+      <JsonLd data={productListJsonLd(products)} />
       <Breadcrumb
         items={[{ label: "Home", href: "/" }, { label: "Products & Solutions" }]}
       />

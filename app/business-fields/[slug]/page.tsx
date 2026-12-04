@@ -75,6 +75,7 @@ export default async function BusinessFieldPage({ params }: Props) {
         eyebrow={field.title}
         title={`${field.keyword} in Ethiopia`}
         image={field.image}
+        imageAlt={`${field.title}: ${field.altKeyword} in Ethiopia`}
         media={
           field.image ? undefined : (
             <TileArt hero>

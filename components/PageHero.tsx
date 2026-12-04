@@ -37,7 +37,7 @@ type PageHeroProps = {
   imagePriority?: boolean;
   /**
    * Make the subtitle the page's <h1> and the title a plain paragraph.
-   * Looks identical; used on the homepage so the company name is the heading.
+   * Looks identical; used on the homepage so the search phrase, not the slogan, is the heading.
    */
   subtitleIsHeading?: boolean;
   /** Custom visual (e.g. a graphic) shown in the curved frame instead of a photo. */

@@ -6,7 +6,10 @@ import PageHero from "@/components/PageHero";
 import SearchForm from "@/components/SearchForm";
 import MoleculeArt from "@/components/MoleculeArt";
 import { CompanyFacts } from "@/components/SupplyChain";
-import { businessFields, company, featuredProducts, products, whatsappLink } from "@/lib/data";
+import Expandable, { ExpandableList } from "@/components/Expandable";
+import JsonLd from "@/components/JsonLd";
+import { businessFields, company, faqs, featuredProducts, products, whatsappLink } from "@/lib/data";
+import { faqJsonLd } from "@/lib/seo";
 import "./home.css";
 
 type OverviewCard = {
@@ -16,6 +19,7 @@ type OverviewCard = {
   links?: { label: string; detail?: string; href: string }[];
   href: string;
   image: string | null;
+  imageAlt?: string;
 };
 
 // Content follows the client brief, homepage sections 1–3.
@@ -37,6 +41,7 @@ const overview: OverviewCard[] = [
     })),
     href: "/business-fields",
     image: "/industries/Cosmetics.jpg",
+    imageAlt: "Cosmetics manufacturing, one of the industries we supply with raw materials in Ethiopia",
   },
   {
     title: "Featured Products",
@@ -48,6 +53,7 @@ const overview: OverviewCard[] = [
     })),
     href: "/products",
     image: "/products/soda.jpg",
+    imageAlt: "Soda ash, one of the industrial chemicals we import into Ethiopia",
   },
 ];
 
@@ -75,7 +81,8 @@ export default function Home() {
             Endless possibilities.
           </>
         }
-        subtitle={company.name}
+        eyebrow={company.name}
+        subtitle={`Chemical Importer & Supplier in ${company.address.country}`}
         subtitleIsHeading
         media={<MoleculeArt />}
       >
@@ -105,7 +112,7 @@ export default function Home() {
                 {item.image ? (
                   <Image
                     src={item.image}
-                    alt=""
+                    alt={item.imageAlt ?? ""}
                     fill
                     sizes="(max-width: 760px) 100vw, (max-width: 1024px) 50vw, 33vw"
                     style={{ objectFit: "cover" }}
@@ -200,6 +207,27 @@ export default function Home() {
           <div data-reveal>
             <SearchForm />
           </div>
+        </div>
+      </section>
+
+      {/* FAQ */}
+      <section className="sgt-section sgt-section--grey" aria-labelledby="home-faq-title">
+        <JsonLd data={faqJsonLd(faqs)} />
+        <div className="sgt-wrap">
+          <div className="sgt-section-head" data-reveal>
+            <span className="sgt-eyebrow">Questions &amp; Answers</span>
+            <h2 id="home-faq-title" className="sgt-section-title">
+              Importing chemicals in {company.address.country}
+            </h2>
+          </div>
+
+          <ExpandableList>
+            {faqs.map((faq) => (
+              <Expandable key={faq.question} title={faq.question}>
+                <p>{faq.answer}</p>
+              </Expandable>
+            ))}
+          </ExpandableList>
         </div>
       </section>
 

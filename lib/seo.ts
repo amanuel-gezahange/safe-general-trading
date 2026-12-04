@@ -62,7 +62,8 @@ export const siteJsonLd = {
   "@context": "https://schema.org",
   "@graph": [
     {
-      "@type": "Organization",
+      // A local business needs a street address; until one is set this stays a plain Organization.
+      "@type": company.address.street ? ["Organization", "LocalBusiness"] : "Organization",
       "@id": absolute("/#organization"),
       name: company.name,
       alternateName: company.alternateNames,
@@ -74,6 +75,7 @@ export const siteJsonLd = {
       telephone: company.phones[0],
       address: {
         "@type": "PostalAddress",
+        ...(company.address.street ? { streetAddress: company.address.street } : {}),
         addressLocality: company.address.city,
         addressCountry: company.address.countryCode,
       },
@@ -115,6 +117,33 @@ export function breadcrumbJsonLd(items: { label: string; href?: string }[]) {
       position: index + 1,
       name: item.label,
       ...(item.href ? { item: absolute(item.href) } : {}),
+    })),
+  };
+}
+
+/** schema.org FAQPage from question/answer pairs shown on the page. */
+export function faqJsonLd(items: { question: string; answer: string }[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: items.map((item) => ({
+      "@type": "Question",
+      name: item.question,
+      acceptedAnswer: { "@type": "Answer", text: item.answer },
+    })),
+  };
+}
+
+/** schema.org ItemList of product pages, for the catalog page. */
+export function productListJsonLd(items: Product[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    itemListElement: items.map((product, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: product.name,
+      url: absolute(`/products/${product.slug}`),
     })),
   };
 }

@@ -14,6 +14,11 @@ export const company = {
   domain: (process.env.NEXT_PUBLIC_SITE_URL || "https://safegeneraltrading.com").replace(/\/$/, ""),
   manager: "Yonas Mekonnen",
   address: {
+    /**
+     * Street address (sub-city, woreda, building). Leave empty until confirmed;
+     * once set, search engines are told this is a local business at that address.
+     */
+    street: "",
     city: "Addis Ababa",
     country: "Ethiopia",
     countryCode: "ET",
@@ -27,6 +32,36 @@ export const company = {
 
 export const whatsappLink = (message: string) =>
   `https://wa.me/${company.whatsapp[0]}?text=${encodeURIComponent(message)}`;
+
+/**
+ * Homepage questions and answers, also sent to search engines as FAQ data.
+ * Plain text only, and only facts stated elsewhere on the site.
+ */
+export const faqs: { question: string; answer: string }[] = [
+  {
+    question: "Who imports industrial chemicals in Ethiopia?",
+    answer: `${company.name} is a chemical importer, supplier and distributor based in ${company.address.city}. We import industrial chemicals and raw materials directly from verified international manufacturers and supply them wholesale to manufacturers across ${company.address.country}.`,
+  },
+  {
+    question: "Which chemicals do you import?",
+    answer:
+      "Surfactants such as LABSA and SLES, alkalis such as caustic soda and soda ash, acids, solvents, pigments and fillers, rubber, leather and textile chemicals, water treatment chemicals, refined glycerin and liquid paraffin. The full range, with specifications, is on the Products page.",
+  },
+  {
+    question: "Which industries do you supply?",
+    answer:
+      "Detergent, soap, cosmetic and personal care, pharmaceutical, rubber, textile and leather, paint and construction, and water treatment manufacturers in Ethiopia.",
+  },
+  {
+    question: "Do you provide a Certificate of Analysis (COA)?",
+    answer:
+      "Yes. Every batch is supplied with a Certificate of Analysis, and shipments are tested for active content, colour, viscosity and purity before distribution.",
+  },
+  {
+    question: "How do I get a price for a chemical?",
+    answer: `Send an inquiry from the Contact page, or call or WhatsApp our sales team on ${company.phones[0]}. Tell us the product and the quantity you need and we will send a quotation.`,
+  },
+];
 
 export type Spec = { label: string; value: string };
 

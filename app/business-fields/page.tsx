@@ -67,7 +67,7 @@ export default function BusinessFieldsPage() {
                     {field.image ? (
                       <Image
                         src={field.image}
-                        alt=""
+                        alt={`${field.title}: ${field.altKeyword} in Ethiopia`}
                         fill
                         sizes="(max-width: 650px) 100vw, (max-width: 1100px) 50vw, 25vw"
                         style={{ objectFit: "cover" }}

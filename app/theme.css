@@ -255,7 +255,7 @@ h4 {
   letter-spacing: 0.02em;
 }
 
-/* Homepage: the company name is the <h1> but keeps the subtitle look */
+/* Homepage: the search phrase is the <h1> but keeps the subtitle look */
 h1.sgt-pagehero-subtitle {
   font-weight: 400;
   line-height: inherit;

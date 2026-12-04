@@ -9,9 +9,10 @@ import ContactBand from "@/components/ContactBand";
 import SupplyChain from "@/components/SupplyChain";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Chemical Importer & Distributor in Ethiopia",
+  // The homepage targets "chemical importer in Ethiopia"; this page is the company profile.
+  title: "About Us – Chemical Trading Company in Addis Ababa",
   description:
-    "Ethiopian importer and distributor of high-purity surfactants, alkalis, glycerin and mineral oils, sourced direct from verified international manufacturers.",
+    "About Safe General Trading PLC: an Addis Ababa chemical trading company, established 2026, sourcing raw materials direct from verified manufacturers abroad.",
   path: "/our-business",
 });
 

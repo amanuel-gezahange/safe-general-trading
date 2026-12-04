@@ -12,6 +12,9 @@ import RevealObserver from "@/components/RevealObserver";
 import JsonLd from "@/components/JsonLd";
 import { siteJsonLd } from "@/lib/seo";
 
+const description =
+    "Addis Ababa importer, supplier and distributor of LABSA, SLES, caustic soda, soda ash, glycerin and liquid paraffin for manufacturers in Ethiopia. COA-verified.";
+
 export const metadata: Metadata = {
     verification: {
         google: "FDTFft03l_Z7C9iqSSGtBclHd_sV1Y79CVMp1OotcKY",
@@ -22,8 +25,7 @@ export const metadata: Metadata = {
         default: "Safe General Trading PLC | Chemical Importer & Supplier in Ethiopia",
         template: `%s | ${company.brand}`,
     },
-    description:
-        "Addis Ababa importer, supplier and distributor of LABSA, SLES, caustic soda, soda ash, glycerin and liquid paraffin for manufacturers in Ethiopia. COA-verified.",
+    description,
     keywords: [
         "chemical importer in Ethiopia",
         "chemical supplier in Ethiopia",
@@ -36,8 +38,7 @@ export const metadata: Metadata = {
     alternates: { canonical: "/" },
     openGraph: {
         title: "Safe General Trading PLC | Chemical Importer & Supplier in Ethiopia",
-        description:
-            "Essential Chemicals. Endless possibilities. Trusted importer of high-purity industrial chemicals and specialty raw materials.",
+        description,
         url: "/",
         siteName: "Safe General Trading PLC",
         type: "website",
