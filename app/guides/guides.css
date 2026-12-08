@@ -1,0 +1,119 @@
+/* =========================================
+   SGT PLC — BUYER GUIDES
+   ========================================= */
+
+/* Guide index: one card per guide */
+
+.sgt-guides-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.sgt-guides-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 28px 28px 24px;
+  background: var(--sgt-grey);
+  border-top: 3px solid var(--sgt-brand);
+  color: var(--sgt-ink);
+  text-decoration: none;
+  transition: background 0.2s ease;
+}
+
+.sgt-guides-card:hover {
+  background: var(--sgt-grey-2);
+}
+
+.sgt-guides-card:focus-visible {
+  outline: 2px solid var(--sgt-brand);
+  outline-offset: 3px;
+}
+
+.sgt-guides-card h2 {
+  margin: 0;
+  color: var(--sgt-brand);
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.sgt-guides-card p {
+  margin: 0;
+  color: var(--sgt-text);
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.sgt-guides-card-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: auto;
+  padding-top: 8px;
+  color: var(--sgt-brand);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+/* Guide article: a readable single column */
+
+.sgt-guide-meta {
+  margin: 20px 0 0;
+  color: var(--sgt-muted);
+  font-size: 13px;
+  letter-spacing: 0.04em;
+}
+
+.sgt-guide-body {
+  max-width: 760px;
+  margin-inline: auto;
+}
+
+.sgt-guide-body h2 {
+  margin: 44px 0 16px;
+  color: var(--sgt-brand);
+  font-size: clamp(21px, 2.4vw, 26px);
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.sgt-guide-body h2:first-child {
+  margin-top: 0;
+}
+
+.sgt-guide-body p,
+.sgt-guide-body li {
+  color: var(--sgt-ink);
+  font-size: 16px;
+  line-height: 1.85;
+}
+
+.sgt-guide-body p {
+  margin: 0 0 16px;
+}
+
+.sgt-guide-body ul {
+  margin: 0 0 16px;
+  padding-left: 22px;
+}
+
+.sgt-guide-body li {
+  margin-bottom: 8px;
+}
+
+.sgt-guide-body li::marker {
+  color: var(--sgt-brand);
+}
+
+@media (max-width: 760px) {
+  .sgt-guides-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .sgt-guides-card {
+    padding: 22px 20px 20px;
+  }
+}

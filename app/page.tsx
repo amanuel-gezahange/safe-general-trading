@@ -228,6 +228,13 @@ export default function Home() {
               </Expandable>
             ))}
           </ExpandableList>
+
+          <p className="sgt-home-guideslink">
+            <Link href="/guides" className="sgt-pagefoot-link">
+              Buyer guides: choosing an importer, raw materials, COAs
+              <ChevronRight size={18} aria-hidden="true" />
+            </Link>
+          </p>
         </div>
       </section>
 

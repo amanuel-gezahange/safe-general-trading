@@ -16,6 +16,7 @@ import PageHero, { Breadcrumb } from "@/components/PageHero";
 import Expandable, { ExpandableList } from "@/components/Expandable";
 import TileArt from "@/components/TileArt";
 import { businessFields, company, products, whatsappLink } from "@/lib/data";
+import { guidesForProduct } from "@/lib/guides";
 import "./product-detail.css";
 
 type Props = {
@@ -55,6 +56,8 @@ export default async function ProductPage({ params }: Props) {
 
   const quoteHref = `/quote?product=${encodeURIComponent(product.name)}`;
   const optionCount = product.packaging.length;
+
+  const productGuides = guidesForProduct(product.slug);
 
   // Sectors that use this product, and the other products those sectors buy.
   const fields = businessFields.filter((field) =>
@@ -242,6 +245,22 @@ export default async function ProductPage({ params }: Props) {
                   <li key={field.slug}>
                     <Link href={`/business-fields/${field.slug}`}>
                       {field.title}
+                      <ChevronRight size={14} aria-hidden="true" />
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </>
+          )}
+
+          {productGuides.length > 0 && (
+            <>
+              <p className="sgt-fields-related-label">Buyer guides</p>
+              <ul className="sgt-fields-related">
+                {productGuides.map((guide) => (
+                  <li key={guide.slug}>
+                    <Link href={`/guides/${guide.slug}`}>
+                      {guide.shortTitle}
                       <ChevronRight size={14} aria-hidden="true" />
                     </Link>
                   </li>

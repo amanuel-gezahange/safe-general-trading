@@ -251,3 +251,9 @@
   outline: 2px solid var(--sgt-brand);
   outline-offset: 2px;
 }
+
+/* Link to the buyer guides under the homepage FAQ */
+.sgt-home-guideslink {
+  margin: 32px 0 0;
+  text-align: center;
+}

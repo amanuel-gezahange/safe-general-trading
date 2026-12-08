@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { company, type Product } from "@/lib/data";
+import type { Guide } from "@/lib/guides";
 
 type PageMetaInput = {
   title: string;
@@ -171,5 +172,25 @@ export function productJsonLd(product: Product) {
       name: spec.label,
       value: spec.value,
     })),
+  };
+}
+
+/** schema.org Article for a buyer guide. */
+export function articleJsonLd(guide: Guide) {
+  const url = absolute(`/guides/${guide.slug}`);
+
+  return {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "@id": `${url}#article`,
+    headline: guide.title,
+    description: guide.description,
+    datePublished: guide.published,
+    dateModified: guide.updated,
+    inLanguage: "en",
+    image: absolute("/opengraph-image"),
+    mainEntityOfPage: url,
+    author: { "@id": absolute("/#organization") },
+    publisher: { "@id": absolute("/#organization") },
   };
 }
