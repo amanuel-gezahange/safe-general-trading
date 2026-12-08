@@ -23,7 +23,7 @@ export const company = {
     country: "Ethiopia",
     countryCode: "ET",
   },
-  email: "sanoymekonnen85@gmail.com",
+  email: "info@safegeneraltrading.com",
   phones: ["+251913033179", "+251911447609", "+251965209944"],
   whatsapp: ["251913033179", "251911447609"],
   /** Public profile URLs (LinkedIn, Facebook, Telegram…); feeds schema.org sameAs. */
