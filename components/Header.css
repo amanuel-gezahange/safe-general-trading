@@ -33,11 +33,11 @@
   }
 
   .sgt-header.is-scrolled .sgt-header-logo {
-    height: 48px;
+    height: 64px;
   }
 
   .sgt-header.is-scrolled .sgt-header-divider {
-    height: 38px;
+    height: 50px;
   }
 
   .sgt-header.is-scrolled .sgt-header-brandcaption {
@@ -65,7 +65,7 @@
 .sgt-header-brand {
   display: inline-flex;
   align-items: center;
-  gap: 16px;
+  gap: 22px;
   margin-top: 4px;
   color: var(--sgt-brand, #202d60);
   text-decoration: none;
@@ -74,7 +74,7 @@
 .sgt-header-logo {
   display: inline-flex;
   flex-shrink: 0;
-  height: 72px;
+  height: 112px;
 }
 
 .sgt-header-logo svg {
@@ -85,19 +85,19 @@
 .sgt-header-divider {
   flex-shrink: 0;
   width: 1px;
-  height: 56px;
+  height: 86px;
   background: #cfcfcf;
 }
 
 .sgt-header-brandtext {
   display: flex;
   flex-direction: column;
-  gap: 3px;
+  gap: 5px;
 }
 
 .sgt-header-brandname {
   color: #2f2f2f;
-  font-size: 19px;
+  font-size: 27px;
   font-weight: 600;
   line-height: 1.1;
   letter-spacing: 0.01em;
@@ -107,7 +107,7 @@
 .sgt-header-brandcaption {
   max-height: 20px;
   color: #777;
-  font-size: 10.5px;
+  font-size: 12.5px;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   white-space: nowrap;
@@ -199,7 +199,7 @@
   }
 
   .sgt-header-logo {
-    height: 52px;
+    height: 68px;
   }
 
   /* Phones and tablets: logo only; the name stays available to screen readers. */
@@ -244,7 +244,7 @@
     left: 0;
     right: 0;
     display: none;
-    max-height: calc(100dvh - 70px);
+    max-height: calc(100dvh - 90px);
     overflow-y: auto;
     padding: 8px 16px 24px;
     border-top: 1px solid var(--sgt-line, #ddd);
@@ -285,7 +285,7 @@
   }
 
   .sgt-header-logo {
-    height: 44px;
+    height: 56px;
   }
 }
 
